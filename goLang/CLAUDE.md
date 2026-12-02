@@ -5,8 +5,9 @@ Read the root `../CLAUDE.md` first (who the user is, hard rules, commands). This
 ## Layout
 `problem_N/question.md` spec · `problem_N/README.md` commands · `problem_N/src/` user code + provided `*_test.go` (package names
 differ from the dir name; the import path is `goprep/problem_N/src`) · `problem_N/REVIEW.md` (you append) · `PROGRESS.md` (you update).
-Module `goprep`, Go 1.25 (don't let `go get` raise the `go` directive; pin deps compatible with 1.25, e.g. `modernc.org/sqlite v1.40.1`).
-Problem 21's `src/broker.go` and devops-style "PROVIDED" files are part of the problem; the user doesn't edit them.
+Module `goprep`, Go 1.25 (don't let `go get` raise the `go` directive; pin deps compatible with 1.25, e.g. `modernc.org/sqlite v1.40.1`,
+`pgx v5.13.0`, `grpc v1.83.2`; `go 1.25.0` is fine).
+Problem 21's `src/broker.go`, 23's `types.go`, 24's `schema.sql`, 25's `provided.go` and devops-style "PROVIDED" files are part of the problem; the user doesn't edit them.
 
 ## Review procedure ("review go problem N")
 1. `make test P=N` (race on, except 17), `make lint P=N`, `make bench P=N` if benchmarks exist,
@@ -39,6 +40,11 @@ timeouts so nothing hangs; guard nil channels and panics. Verify in the scratchp
 | 19 | DSA in Go |
 | 20 | database/sql, transactions, SQLite |
 | 21 | Kafka consumer semantics, idempotency, DLQ |
-Not yet covered (candidates): gRPC + protobuf streaming (on the resume), Postgres with pgx + migrations, OpenTelemetry tracing,
+| 22 | WAL framing + CRC, torn writes, LSM memtable/SSTables, Bloom filters, compaction |
+| 23 | Raft election + replication, deterministic network simulation, safety invariants |
+| 24 | Postgres/pgx: lost update, write skew + SERIALIZABLE retry, EXPLAIN-checked indexes, keyset pagination, ON CONFLICT (Docker; skips without it) |
+| 25 | gRPC unary interceptors over bufconn, W3C traceparent, retry + full jitter + deadlines, recovery, status mapping |
+| 26 | JWT verify (alg confusion), PKCE, Zanzibar ReBAC check with memoization |
+Not yet covered (candidates): gRPC streaming + real protobuf, Postgres migrations, real OpenTelemetry SDK,
 `os/exec` & signals, plugin registries with `init`, lock-free structures with `atomic`, Parquet writing (`parquet-go`), a Temporal-style
-durable workflow, a Raft log replication toy.
+durable workflow, Raft snapshots/persistence (evolve 23 with 22's WAL).

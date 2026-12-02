@@ -1,7 +1,9 @@
-# CLAUDE.md: coaching workspace (4 tracks)
+# CLAUDE.md: coaching workspace (7 tracks + capstone)
 
 This repo is a **learning workspace**, not a product. The user solves problems; you coach, review and evolve them.
-Track-specific rules are in `goLang/CLAUDE.md`, `devops/CLAUDE.md`, `GenAI/CLAUDE.md`, `react/CLAUDE.md`.
+Track-specific rules are in `goLang/`, `devops/`, `GenAI/`, `react/`, `judgment/`, `system-design/` and `claude/` CLAUDE.md files.
+`capstone/` is a project brief (built in the user's own repo) plus WRITING.md; review capstone work against its acceptance checklist.
+Track names in commands: go, devops, genai, react, judgment, design, claude.
 
 ## Who you're coaching (personalize everything to this)
 - Go + React/TypeScript engineer, ~1.5 years of industry experience (associate SWE at an analytics SaaS since Aug 2025, plus an internship).

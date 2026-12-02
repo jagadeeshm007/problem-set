@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: payments
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 100%
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      serviceAccountName: orders-api
+      hostNetwork: true
+      containers:
+        - name: api
+          image: registry.example.in/orders-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_PASSWORD
+              value: "Pr0d-Orders!2026"
+            - name: GOMAXPROCS
+              value: "64"
+          securityContext:
+            privileged: true
+          livenessProbe:
+            httpGet:
+              path: /healthz/deep   # checks Postgres, Redis and the payment gateway
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 1
+          resources:
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: docker
+              mountPath: /var/run/docker.sock
+      volumes:
+        - name: docker
+          hostPath:
+            path: /var/run/docker.sock
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: orders-api
+subjects:
+  - kind: ServiceAccount
+    name: orders-api
+    namespace: payments
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: payments
+spec:
+  selector:
+    app: orders-api
+  ports:
+    - port: 80
+      targetPort: 9090

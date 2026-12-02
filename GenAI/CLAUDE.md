@@ -8,6 +8,8 @@ Read `../CLAUDE.md` first. Specifics:
   (an optional Ollama path is fine in stretch goals only).
 - Problem 10 targets **MCP spec 2026-07-28** (`server/discover`, per-request `_meta`, `-32022`, no `initialize`). Re-check the spec
   before evolving it; it changes.
+- Problem 17 targets the 2026-07-28 Streamable HTTP transport + authorization spec (the test file holds the server/AS; re-check
+  the spec before evolving). Problems 14–18 are numpy/stdlib only.
 - Problem 13 versions verified: langchain-core 1.8.x, langgraph 1.2.x. Check installed APIs before writing new framework code.
 - Verify in the scratchpad with `UV_CACHE_DIR` on tmpfs (disk is nearly full).
 
@@ -19,7 +21,8 @@ Read `../CLAUDE.md` first. Specifics:
 Ask 3 design questions (e.g. "how would this behave with 1M docs / 10 providers / Hindi input?").
 
 ## Candidate new problems
-HNSW from scratch · cross-encoder re-ranking with a tiny numpy model · semantic chunking with embeddings · RAG eval harness with
-synthetic question generation · prompt/version registry with A/B evals · streaming partial-JSON renderer · speech pipeline
+HNSW from scratch · cross-encoder re-ranking with a tiny numpy model · semantic chunking with embeddings ·
+prompt/version registry with A/B evals · streaming partial-JSON renderer · speech pipeline
 (VAD segmentation, diarization merge) for the compliance project · Text-to-SQL with guardrails (read-only, LIMIT, schema linking) ·
-Temporal-style durable agent (event-sourced replay) · MCP client + Streamable HTTP transport · LoRA math walkthrough (numpy).
+KV-cache prefix sharing (evolve 14) · MCP sampling/elicitation (evolve 17) ·
+reward modelling / DPO loss in numpy (evolve 18).

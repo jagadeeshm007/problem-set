@@ -1,0 +1,3 @@
+{"type": "system", "subtype": "init", "session_id": "sess-42", "model": "claude-sonnet-5-5", "cwd": "/repo", "tools": ["Bash", "Read", "Edit", "Agent"], "mcp_servers": [{"name": "github", "status": "connected"}, {"name": "jira", "status": "needs-auth"}], "permission_mode": "dontAsk"}
+{"type": "assistant", "session_id": "sess-42", "parent_tool_use_id": null, "message": {"role": "assistant", "content": [{"type": "text", "text": "Running the tests first."}, {"type": "tool_use", "id": "toolu_1", "name": "Bash", "input": {"command": "go test ./..."}}]}}
+{"type": "user", "session_id": "sess-42", "parent_tool_use_id": null, "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": "FAIL problem_3", "is_error": true}]}}

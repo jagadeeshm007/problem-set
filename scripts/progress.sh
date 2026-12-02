@@ -17,7 +17,7 @@ track_progress() {
 }
 
 if [[ "${1:-}" == "all" ]]; then
-  for t in goLang devops GenAI react; do track_progress "$root/$t"; done
+  for t in goLang devops GenAI react judgment system-design claude; do track_progress "$root/$t"; done
 else
   track_progress "$PWD"
 fi

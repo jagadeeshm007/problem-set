@@ -88,11 +88,27 @@ Prepare 6 STAR stories from your real work, each with numbers:
 
 ---
 
-## 6. Milestones: how you'll know you've mastered it
+## 6. Built for the AI era: the tracks added for 2026+
+What keeps an engineer valuable as agents write more of the code: **judgment** (review and debugging), **systems
+depth** (what agents get subtly wrong), **AI infrastructure** (inference cost, evals, durable agents, MCP), and **fluency
+with the harness itself**.
+| Track | Why it compounds |
+|---|---|
+| `judgment/` | Code review and debugging become the job when generation is cheap; interviews now test them directly. |
+| `system-design/` | Agents can write the code; deciding *what* to build, with numbers and trade-offs, is the senior skill. |
+| Go 22–26 | Storage, consensus, databases, RPC and auth internals: the layer where AI-written code fails silently. |
+| GenAI 14–18 | Inference economics, durable agents, statistical evals, MCP auth, fine-tuning: AI-infra job requirements. |
+| `claude/` | Harness mastery: context engineering, permissions, hooks, skills, subagents, MCP, workflows, prompting, AI-DLC. |
+| `capstone/` | One deployable system plus public writing: proof that can be checked, not just claimed. |
+
+## 7. Milestones: how you'll know you've mastered it
 - [ ] Every Go problem reviewed at **B or better**; problems 4, 11, 13, 14, 21 at **A**.
 - [ ] Every devops problem green, plus both live labs done on minikube; CKA booked.
 - [ ] GenAI 1–12 green; you can whiteboard the MCP 2026-07-28 lifecycle and a gateway design from memory.
 - [ ] 10 mock interviews done (Claude "mock interview <topic>"), weak answers turned into evolved problems.
-- [ ] One **capstone portfolio project** combining tracks: e.g. a Go **LLM gateway** (GenAI 12 ported to Go, with Redis
-      rate limits from Go 14, a circuit breaker from Go 11, `/metrics` from devops 13), deployed with your Helm chart
-      (devops 6) + ArgoCD (devops 8), an MCP server front-end (GenAI 10), and a React usage dashboard (React 3, 5, 7).
+- [ ] The **capstone** (`capstone/README.md`): `llmgw`, a Go LLM gateway, through M6 with the acceptance checklist green.
+- [ ] Go 22–26 green: you can explain a WAL, an LSM read path, Raft's commit rule, write skew, and the JWT alg-confusion attack.
+- [ ] All 8 system designs reviewed at B or better; designs 4, 5, 7 at A (they're your own systems).
+- [ ] Judgment drills: every critical found in each review drill within 25 minutes; three RCAs written.
+- [ ] Claude track: your hooks + plugin in daily use; the lab 8 journal written with real numbers.
+- [ ] Three blog posts published (`capstone/WRITING.md`).

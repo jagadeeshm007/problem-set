@@ -1,50 +1,94 @@
-# Engineering Prep: Go · DevOps/SRE · GenAI · React
+# Learning in Public: Backend, Platform & AI Engineering
 
-A hands-on learning workspace built around **your** profile: a Go + React engineer who runs Kafka/Redis/ClickHouse
-at scale, ships to GKE/EKS with Helm/ArgoCD/Tanka/Terraform, handles production on-call, and builds RAG/agent systems.
-Every problem has starter code, **tests you run in one command**, a spec with hints, and interview drills.
-Every test suite was verified against a reference solution (kept outside this repo).
+This is my working notebook for growing from a mid-level engineer into a senior backend / platform / AI-infrastructure
+engineer. It's a repo of problems I solve test-first, not a course I'm watching: about 90 problems across seven
+tracks, each with starter code, a spec, and tests that run in one command. Every attempt, review and redo is in the git
+history, so you can see how I actually learn, mistakes included.
 
-| Track | Problems | Stack | Tests run with |
+**Why in public?** Writing for an audience makes me explain things properly. It also leaves a record I can point to:
+the history shows the work, not just the claim.
+
+## What's in here
+
+| Track | Problems | What I'm practising | Checked by |
 |---|---|---|---|
-| [goLang/](goLang/README.md) | 21 | Go 1.25 stdlib (+ pure-Go SQLite) | `go test -race` |
-| [devops/](devops/README.md) | 14 | Bash, Git, Docker, K8s, Helm, Tanka/Jsonnet, ArgoCD, Terraform, GitHub Actions, Go | Go tests that drive real tools |
-| [GenAI/](GenAI/README.md) | 13 | Python 3.12+, numpy, (LangChain/LangGraph for #13) | `pytest` via `uv` |
-| [react/](react/README.md) | 7 | React 19, TS 7, Zod 4, Zustand 5, TanStack Query 5 / Table 9, RHF | Vitest + Testing Library |
+| [goLang/](goLang/README.md) | 26 | Go from fundamentals to internals: concurrency, HTTP, resilience, performance, Kafka semantics, a WAL/LSM storage engine, Raft, Postgres isolation, gRPC interceptors, auth | `go test -race` |
+| [devops/](devops/README.md) | 14 | Linux, Docker, Kubernetes, Helm, Jsonnet/Tanka, ArgoCD, Terraform, CI/CD, controllers, SLOs, IAM | Go tests that drive the real tools |
+| [GenAI/](GenAI/README.md) | 18 | LLM engineering from scratch: tokenizers, retrieval, attention, agents, MCP, guardrails, evals, inference economics, durable agents, fine-tuning | `pytest` (no API keys needed) |
+| [react/](react/README.md) | 7 | React 19 + TypeScript: state, server state, forms, tables, virtualization | Vitest + Testing Library |
+| [judgment/](judgment/README.md) | 6 | Reviewing AI-written pull requests and debugging production incidents | hashed answer keys / Go tests |
+| [system-design/](system-design/README.md) | 8 | 45-minute designs: rate limiter, chat, feed, analytics pipeline, LLM platform, payment ledger, multi-tenant RAG, workflow engine | structure lint + rubric |
+| [claude/](claude/README.md) | 8 | Working with coding agents: the agent loop, permissions, hooks, skills, subagents, MCP, plugins, headless CI, workflows, prompting | `pytest` (+ node) |
+| [capstone/](capstone/README.md) | 1 | `llmgw`, a production-grade LLM gateway in Go that combines all of the above | its own repo |
 
-Also read: **[SKILLS_ROADMAP.md](SKILLS_ROADMAP.md)** (what to master next, based on your resume) and each track's
-`INTERVIEW.md` (the most-asked questions, with answers to check yourself against).
+Plus the supporting material I study from:
+- [SKILLS_ROADMAP.md](SKILLS_ROADMAP.md): what I'm working towards and why
+- each track's `INTERVIEW.md`: question banks with answers I check myself against
+- [capstone/WRITING.md](capstone/WRITING.md): the blog posts I plan to write from this work
 
-## Quick start
+## How I work
+
+1. **Test-first, always.** Every problem starts as a stub with failing tests. I don't edit the provided tests: if my code
+   doesn't pass, the code is wrong. Each test suite was checked against a reference solution that isn't in the repo, so
+   the tests are honest.
+2. **One attempt, then review.** When a problem is green, it gets a rubric review (correctness, idioms, error handling,
+   concurrency/security, performance, tests, design). The review goes into `problem_N/REVIEW.md` and the grade into
+   the track's `PROGRESS.md`.
+3. **Evolve the weak spots.** A low score on one dimension earns a "Level 2" of the same problem with new tests aimed
+   at that weakness.
+4. **Redo from scratch.** Git makes retries cheap: `make reset` restores the starter code, and `make attempt` branches off
+   to try a different approach.
+5. **Explain it.** If I can't write a short post or a 60-second interview answer about something, I don't understand it yet.
+
+### How I use AI while learning
+An AI assistant (Claude Code) is my **coach, not my ghostwriter**. Its rules live in [CLAUDE.md](CLAUDE.md): it gives
+hints in levels (concept → approach → pseudocode), reviews against a rubric, writes new problems, and runs mock
+interviews. It never writes solutions into my `src/` folders unless I explicitly ask. The [claude/](claude/README.md)
+track goes further: I study how coding agents work by building the pieces myself (an agent loop, permission rules,
+hooks that enforce "never edit the tests"), because being good with AI tools now means understanding them, not
+just prompting them.
+
+## Run it yourself
+
+Fork it and use it for your own practice. Everything except the Docker/minikube labs runs offline after setup.
+
 ```bash
-make doctor            # which tools are installed
-make setup             # Go modules, Python venv (uv), npm packages
-make test T=go P=1     # or: cd goLang && make test P=1
+make doctor            # which tools are installed (Go 1.25, Python 3.12 + uv, Node, Docker…)
+make setup             # Go modules, Python venvs, npm packages
+make test T=go P=1     # run one problem's tests (or: cd goLang && make test P=1)
 make progress          # ✅/❌ for every problem in every track
 ```
-`T=` accepts `go`, `devops`, `genai`, `react`. Inside a track folder you can drop `T=`.
+`T=` accepts `go`, `devops`, `genai`, `react`, `judgment`, `design`, `claude`. Inside a track folder you can drop `T=`.
 
-## 6-week plan (3h coding/day, plus your 3h study block, see SKILLS_ROADMAP.md)
-| Week | Days 1–5 (2 problems/day where small, 1 where marked hard) | Focus |
+Repo conventions:
+- `problem_N/src/` is the solver's code. Tests live in `src/*_test.go` (Go) or `problem_N/tests/` (other tracks).
+- The git tag **`stubs`** marks the original starter code. `make reset P=N` restores a problem, `make attempt P=N NAME=x`
+  branches off for another approach, and `make save P=N MSG=...` commits progress.
+- Shared Make targets are in `common.mk`; `scripts/progress.sh` builds the progress table.
+- Some labs need extra tools: Go problem 24 starts a throwaway `postgres:17-alpine` container (and skips without Docker),
+  and the DevOps live labs need `minikube start`.
+
+## The plan
+
+Roughly 12 weeks at about 3 hours of coding plus 3 hours of reading a day. I adjust it as I go, because depth matters
+more than coverage.
+
+| Weeks | Main track | Alongside |
 |---|---|---|
-| 1 | Go 1–10 | Go fundamentals → concurrency → HTTP |
-| 2 | Go 11–21 | Resilience, distributed systems, protocols, perf, DB, Kafka semantics |
-| 3 | DevOps 1–7 | Linux, Git, Docker, K8s manifests & troubleshooting, Helm, Tanka |
-| 4 | DevOps 8–14 | GitOps, Terraform, CI/CD, controllers, networking, SLOs, IAM |
-| 5 | GenAI 1–8 | PII, tokenizer, chunking, BM25, vectors, attention, structured output, agents |
-| 6 | GenAI 9–13 + React 1–7 | Graph runtime, MCP, guardrails/evals, gateway, frameworks; frontend refresh |
+| 1–2 | Go 1–21 | Claude labs 1–4 (understand the tool I code with) |
+| 3–4 | DevOps 1–14 | Review drills, first system designs |
+| 5–6 | GenAI 1–13, React 1–7 | Debug drills, system designs |
+| 7–8 | Go 22–26 (storage, consensus, databases, RPC, auth) | System designs, Claude labs 5–6 |
+| 9–10 | GenAI 14–18 (inference, durable agents, evals, MCP, fine-tuning) | System designs, Claude labs 7–8 |
+| 11–12 | Capstone milestones 1–3, first blog posts | Mock interviews |
 
-Slipping is fine. Depth beats coverage. After each problem: **"review <track> problem N"** with Claude, then
-**"evolve <track> problem N"** for a harder Level 2 when you want more.
+Progress is tracked in each track's `PROGRESS.md`. `make progress` shows the live test status.
 
-## How the repo works
-- `problem_N/src/` is **yours**. Tests live in `src/*_test.go` (Go) or `problem_N/tests/` (other tracks). Don't edit the tests.
-- Git tag **`stubs`** marks the original starter code:
-  `make reset P=N` restores it, `make attempt P=N NAME=x` branches off to try another approach, `make save P=N MSG=...` commits.
-- Shared Make targets live in `common.mk`; `scripts/progress.sh` builds the progress table.
-- `CLAUDE.md` tells Claude how to coach you (hints, reviews with a rubric, evolving problems, adding new ones).
+## Feedback welcome
 
-## Notes for this machine
-- Your root disk was ~100% full when this was set up. `make setup` needs ~200 MB (`.venv` + `node_modules`), and Docker
-  problem 3 builds a small image. Free space first: `go clean -cache` (~3.7 GB), `docker system prune` (≈6 GB reclaimable).
-- DevOps live labs (`make live P=4|5`) need `minikube start`. Everything else runs offline after setup.
+If you spot a wrong test, a better approach, or an explanation that doesn't hold up, open an issue. Being corrected in
+public is part of the point.
+
+## License
+
+[MIT](LICENSE): use the problems, tests and guides for your own practice, teaching or study groups.

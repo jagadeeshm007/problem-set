@@ -129,6 +129,48 @@ Commit after processing = at-least-once (duplicates possible after a crash/rebal
 read-process-write within Kafka.
 </details>
 
+## Internals (problems 22–26)
+<details><summary>21. What is a write-ahead log and how do you recover from a torn write? → P22</summary>
+
+Append each change (length + checksum + payload) and fsync before acknowledging; on startup replay records until the
+first incomplete/bad-checksum record at the tail, truncate there, and treat corruption in the middle as fatal.
+</details>
+
+<details><summary>22. Walk through an LSM tree read and write. Why Bloom filters? → P22</summary>
+
+Write: WAL, then memtable; flush to immutable sorted SSTables; compaction merges them and drops tombstones/overwrites.
+Read: memtable, then SSTables newest-first; each table's Bloom filter skips files that can't contain the key. The
+trade-offs are write amplification vs read amplification vs space amplification.
+</details>
+
+<details><summary>23. Raft: why can't a leader commit an entry from a previous term by counting replicas? → P23</summary>
+
+A newer leader without that entry could still win an election and overwrite it (Figure 8). A leader only commits entries
+from its own term by majority; earlier entries are committed indirectly. Votes require the candidate's log to be at
+least as up to date (last term, then last index).
+</details>
+
+<details><summary>24. Lost update vs write skew; which isolation level prevents which? → P24</summary>
+
+A lost update (two read-modify-writes on one row) is prevented by an atomic conditional UPDATE, `SELECT … FOR UPDATE`,
+or REPEATABLE READ in Postgres. Write skew (two transactions read the same set, each updates a different row, which
+breaks an invariant) needs SERIALIZABLE (SSI, retry on 40001) or explicit locks on what you read.
+</details>
+
+<details><summary>25. How does a trace id propagate, and why full jitter? → P25</summary>
+
+The W3C `traceparent` header (version-trace-parent-flags) is injected by the client interceptor and extracted by the server,
+which starts a child span and puts it in ctx for the next hop. Full jitter (`rand(0, min(cap, base·2^n))`) spreads retries
+from many clients so a recovering service isn't hit by synchronized waves.
+</details>
+
+<details><summary>26. How do you validate a JWT at a resource server? The alg-confusion attack? → P26</summary>
+
+Look up the key by kid, require the header alg to equal the key's algorithm (never let the token choose), verify the
+signature over the original base64 header.payload, then check exp/nbf with skew, iss, and aud. Confusion attack: with an
+RS256 public key used as an HS256 secret, a lenient library accepts forged HMAC tokens.
+</details>
+
 ## Coding prompts to practice (timebox 25 min each)
 LRU cache (P3) · rate limiter (P5) · worker pool with ordered results (P4) · pub/sub (P9) · in-memory KV with TTL (P6) ·
 web crawler (P7) · print odd/even with 2 goroutines (P18) · merge k sorted channels (P18) · circuit breaker (P11) ·

@@ -1,0 +1,3 @@
+-- TODO (task 3): CREATE INDEX statements so the three queries in TestIndexes avoid a Seq Scan
+-- (and query 1 avoids a Sort). One statement per line or separated by semicolons.
+-- Think about column order, DESC, partial indexes and expression indexes.

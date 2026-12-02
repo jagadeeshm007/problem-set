@@ -25,3 +25,8 @@
 | 19 | DSA Classics in Idiomatic Go | 1 | not started | – | – | – | – |
 | 20 | URL Shortener on database/sql (capstone) | 1 | not started | – | – | – | – |
 | 21 | Kafka Consumer Semantics: At-Least-Once, Idempotency, DLQ | 1 | not started | – | – | – | – |
+| 22 | Storage Engine: Write-Ahead Log + LSM Tree + Bloom Filters | 1 | not started | – | – | – | – |
+| 23 | Raft: Leader Election + Log Replication | 1 | not started | – | – | – | – |
+| 24 | Postgres Lab: Isolation, Indexes, Keyset Pagination, Idempotency | 1 | not started | – | – | – | – |
+| 25 | gRPC Interceptors: Trace Propagation, Retries with Jitter, Recovery, Error Mapping | 1 | not started | – | – | – | – |
+| 26 | Auth from First Principles: JWT Verification, PKCE, Zanzibar Authorization | 1 | not started | – | – | – | – |

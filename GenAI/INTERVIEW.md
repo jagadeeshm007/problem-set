@@ -119,3 +119,44 @@ time-to-first-token, use prompt caching (stable prefixes), set max_tokens, and m
 Prompting for behavior/format; RAG for fresh or private knowledge with citations; fine-tuning (LoRA) for style, format and domain
 language, or to make small models good at a narrow task. Fine-tuning is a poor way to "add knowledge" that changes often.
 </details>
+
+## Inference, durability, evals, fine-tuning (problems 14–18)
+<details><summary>19. How much KV cache does a request need, and how does vLLM manage it? → P14</summary>
+
+2 × layers × kv_heads × head_dim × bytes per token (≈128 KiB/token for a Llama-3-8B-class model in fp16). PagedAttention
+allocates fixed-size blocks on demand (no contiguous reservation), so fragmentation is near zero and batch sizes grow.
+Continuous batching admits requests every decode step instead of waiting for a batch to finish.
+</details>
+
+<details><summary>20. Why is speculative decoding lossless? → P14</summary>
+
+A draft model proposes k tokens. The target accepts each with probability min(1, p/q), and on rejection samples from
+normalize(max(0, p − q)). The output distribution equals the target's exactly; the speedup depends on the acceptance rate.
+</details>
+
+<details><summary>21. How does durable execution survive a crash mid-agent? → P15</summary>
+
+Every nondeterministic step (activity results, time, timers, signals) is appended to a history; on restart the workflow
+code replays from the top and gets recorded results instead of re-running side effects. Activities are at-least-once,
+so they need idempotency keys; workflow code must be deterministic.
+</details>
+
+<details><summary>22. Is a +2 point eval improvement real? → P16</summary>
+
+Compute a paired bootstrap CI over per-example score differences. If it includes 0, you can't tell. Small sets have wide
+CIs. Report judge-human agreement (Cohen's kappa) and control position bias by judging both orders.
+</details>
+
+<details><summary>23. How does an MCP client authorize against a remote server? → P17</summary>
+
+401 → protected-resource metadata (RFC 9728) → authorization-server metadata (RFC 8414, issuer check) → authorization code
+with PKCE S256, state and resource (RFC 8707) → token bound to that server → Bearer header; step-up on
+insufficient_scope.
+</details>
+
+<details><summary>24. What does LoRA change, and why does it work? → P18</summary>
+
+It freezes W and learns a low-rank update ΔW = (α/r)·B·A (B starts at zero), so trainable parameters fall by 10–100×
+and adapters can be merged or swapped per tenant. It works because task-specific weight updates tend to be low-rank.
+</details>
+

@@ -17,3 +17,8 @@
 | 11 | Guardrails & Evals: Prompt Injection, Spotlighting, Metrics, LLM-as-Judge | 1 | not started | – | – | – | – |
 | 12 | LLM Gateway: Budgets, Rate Limits, Fallbacks, Semantic Cache, Cost | 1 | not started | – | – | – | – |
 | 13 | The Same Ideas with LangChain (LCEL) + LangGraph | 1 | not started | – | – | – | – |
+| 14 | LLM Inference Engineering | 1 | not started | – | – | – | – |
+| 15 | Durable Agent Runtime | 1 | not started | – | – | – | – |
+| 16 | Evals Harness | 1 | not started | – | – | – | – |
+| 17 | MCP Client: Streamable HTTP + OAuth | 1 | not started | – | – | – | – |
+| 18 | Fine-Tuning from First Principles | 1 | not started | – | – | – | – |

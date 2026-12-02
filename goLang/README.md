@@ -1,4 +1,4 @@
-# Go Track: 21 problems, fundamentals → production systems
+# Go Track: 26 problems, fundamentals → production systems
 
 Each problem: `question.md` (spec, hints, interview drill, stretch goals), `README.md` (commands), `src/` (your code + tests).
 Run from `goLang/`: `make test P=1` (or from the root: `make test T=go P=1`). Interview Q&A: [INTERVIEW.md](INTERVIEW.md).
@@ -26,8 +26,14 @@ Run from `goLang/`: `make test P=1` (or from the root: `make test T=go P=1`). In
 | 19 | [DSA classics in Go](problem_19/question.md) | Medium | heaps, graphs, sliding window, trie, two heaps |
 | 20 | [URL shortener on database/sql](problem_20/question.md) | Hard | SQL, transactions, atomic updates, error mapping |
 | 21 | [Kafka consumer semantics](problem_21/question.md) | Hard | at-least-once, commits, DLQ, idempotency |
+| 22 | [Storage engine: WAL + LSM + Bloom](problem_22/question.md) | Hard | binary formats, CRC, fsync, crash recovery, compaction |
+| 23 | [Raft: election + replication](problem_23/question.md) | Hard | terms, quorums, log matching, deterministic simulation |
+| 24 | [Postgres lab](problem_24/question.md) | Medium-Hard | isolation levels, write skew, EXPLAIN, keyset pagination, ON CONFLICT (Docker) |
+| 25 | [gRPC interceptors](problem_25/question.md) | Medium-Hard | W3C traceparent, retries + full jitter, recovery, status codes |
+| 26 | [Auth from first principles](problem_26/question.md) | Medium-Hard | JWT verification, alg confusion, PKCE, Zanzibar ReBAC |
 
-Problems 14, 17 and 21 mirror your production work (Redis, the Go rewrite, Kafka). Read their "Why this one is for you" sections.
+Problems 14, 17 and 21 mirror your production work (Redis, the Go rewrite, Kafka). 22–26 are the senior-level internals
+(storage, consensus, databases, RPC, auth) that system-design rounds probe. Read their "Why this one is for you" sections.
 
 ```bash
 make test P=4            # race detector on (problem 17 runs without -race because of its alloc budgets)
