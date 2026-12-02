@@ -1,0 +1,19 @@
+# SYMPTOM: pod report-xxx  0/1  Pending   (for 20 minutes)
+# kubectl describe pod:  0/4 nodes are available: 4 Insufficient cpu, 4 node(s) didn't match Pod's node affinity/selector.
+# Cluster: 4 nodes x 4 vCPU, label disktype is not set on any node. The job really needs ~1 CPU.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: report}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: report}}
+  template:
+    metadata: {labels: {app: report}}
+    spec:
+      nodeSelector: {disktype: ssd}
+      containers:
+      - name: report
+        image: ghcr.io/acme/report:0.9.0
+        resources:
+          requests: {cpu: "16", memory: 512Mi}
+          limits: {memory: 512Mi}

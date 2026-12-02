@@ -1,0 +1,20 @@
+# SYMPTOM: pod billing-xxx  CrashLoopBackOff. kubectl describe: Last State: Terminated, Reason: OOMKilled, Exit Code: 137
+# The JVM is told it may use a 512m heap, but the container limit is 256Mi.
+# Rule of thumb: heap (-Xmx) <= ~75% of the memory limit (the JVM needs off-heap memory too).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: billing}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: billing}}
+  template:
+    metadata: {labels: {app: billing}}
+    spec:
+      containers:
+      - name: billing
+        image: ghcr.io/acme/billing:3.1.0
+        env:
+        - {name: JAVA_OPTS, value: "-Xmx512m -XX:+UseG1GC"}
+        resources:
+          requests: {cpu: 250m, memory: 256Mi}
+          limits: {memory: 256Mi}

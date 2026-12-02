@@ -1,0 +1,4 @@
+# TODO: CI workflow (see ../../../question.md)
+name: ci
+on: {}
+jobs: {}

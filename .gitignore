@@ -1,6 +1,15 @@
+# build/test artifacts
 *.out
 *.test
 *.prof
 /bin/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.terraform/
+*.tfstate
+*.tfstate.*
+coverage/
 # local AI-DLC session state from global Claude hooks (contains transcripts)
 /aidlc/

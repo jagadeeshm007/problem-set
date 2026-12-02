@@ -1,0 +1,18 @@
+# SYMPTOM: kubectl apply -> error: Deployment.apps "worker" is invalid:
+#   spec.strategy.rollingUpdate.maxUnavailable: Invalid value: intstr.IntOrString{...}: may not be 0 when `maxSurge` is 0
+# We want zero downtime during rollouts.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: worker}
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 0}
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata: {labels: {app: worker}}
+    spec:
+      containers:
+      - name: worker
+        image: ghcr.io/acme/worker:5.0.2

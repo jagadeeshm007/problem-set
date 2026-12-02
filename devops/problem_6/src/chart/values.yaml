@@ -1,0 +1,32 @@
+# PROVIDED: this is the chart's contract; the tests --set these keys. Templates are yours.
+replicaCount: 2
+
+image:
+  repository: ghcr.io/acme/orders
+  tag: ""            # empty -> use .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+  targetPort: 8080
+
+config:             # rendered into a ConfigMap and loaded with envFrom
+  LOG_LEVEL: info
+  DB_HOST: postgres.orders.svc
+
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {memory: 128Mi}
+
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+
+autoscaling:
+  enabled: false
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podAnnotations: {}

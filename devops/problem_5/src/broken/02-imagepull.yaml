@@ -1,0 +1,15 @@
+# SYMPTOM: pod web-xxx  0/1  ImagePullBackOff
+# kubectl describe pod:  Failed to pull image "nginx:1.27-alpne": manifest unknown
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27-alpne
+        ports: [{containerPort: 80}]

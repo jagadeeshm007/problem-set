@@ -1,0 +1,25 @@
+# SYMPTOM: GET https://shop.example.com/api/products -> 404 from the ingress controller.
+#          GET https://shop.example.com/api            -> 200
+# Also: ingress-nginx logs "service shop/api does not have any active endpoint" for port "web".
+apiVersion: v1
+kind: Service
+metadata: {name: api}
+spec:
+  selector: {app: api}
+  ports: [{name: http, port: 80, targetPort: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: shop}
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: shop.example.com
+    http:
+      paths:
+      - path: /api
+        pathType: Exact
+        backend:
+          service:
+            name: api
+            port: {name: web}

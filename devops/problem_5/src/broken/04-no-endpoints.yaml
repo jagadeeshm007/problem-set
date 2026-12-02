@@ -1,0 +1,22 @@
+# SYMPTOM: curl http://catalog/ -> connection refused / timeout. Pods are Running and Ready.
+# kubectl get endpoints catalog:  catalog   <none>
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: catalog}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: catalog-api}}
+  template:
+    metadata: {labels: {app: catalog-api, tier: backend}}
+    spec:
+      containers:
+      - name: catalog
+        image: ghcr.io/acme/catalog:1.0.4
+        ports: [{name: http, containerPort: 9000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: catalog}
+spec:
+  selector: {app: catalog}
+  ports: [{port: 80, targetPort: 8080}]

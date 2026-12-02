@@ -1,66 +1,50 @@
-# Go Prep: 10 problems, 5 days, basic → advanced
+# Engineering Prep: Go · DevOps/SRE · GenAI · React
 
-Hands-on Go practice for a mid-level engineer. Each problem gives you **starter code, a full test suite,
-and a spec**. You write the code until `make test` is green, then ask Claude to review it and give you
-the next, harder level.
+A hands-on learning workspace built around **your** profile: a Go + React engineer who runs Kafka/Redis/ClickHouse
+at scale, ships to GKE/EKS with Helm/ArgoCD/Tanka/Terraform, handles production on-call, and builds RAG/agent systems.
+Every problem has starter code, **tests you run in one command**, a spec with hints, and interview drills.
+Every test suite was verified against a reference solution (kept outside this repo).
 
-## Setup
-- Go **1.25+** (`go version`). The tests use `testing/synctest`, `wg.Go`, `b.Loop`, and range-over-func.
-- Optional: `golangci-lint` for `make lint`.
+| Track | Problems | Stack | Tests run with |
+|---|---|---|---|
+| [goLang/](goLang/README.md) | 21 | Go 1.25 stdlib (+ pure-Go SQLite) | `go test -race` |
+| [devops/](devops/README.md) | 14 | Bash, Git, Docker, K8s, Helm, Tanka/Jsonnet, ArgoCD, Terraform, GitHub Actions, Go | Go tests that drive real tools |
+| [GenAI/](GenAI/README.md) | 13 | Python 3.12+, numpy, (LangChain/LangGraph for #13) | `pytest` via `uv` |
+| [react/](react/README.md) | 7 | React 19, TS 7, Zod 4, Zustand 5, TanStack Query 5 / Table 9, RHF | Vitest + Testing Library |
 
-## Plan (3h coding/day, plus your 3h of study)
+Also read: **[SKILLS_ROADMAP.md](SKILLS_ROADMAP.md)** (what to master next, based on your resume) and each track's
+`INTERVIEW.md` (the most-asked questions, with answers to check yourself against).
 
-| Day | # | Problem | Level | Core concepts |
-|---|---|---|---|---|
-| 1 | [1](problem_1/question.md) | Text statistics engine | Medium | strings, unicode, maps, sorting, `io.Reader`, `bufio`, fuzzing, benchmarks |
-| 1 | [2](problem_2/question.md) | Concurrent bank ledger | Medium | structs/methods, receivers, `iota`, custom errors, `errors.Is/As`, `sync.Mutex` |
-| 2 | [3](problem_3/question.md) | Generic toolkit + LRU cache | Medium-Hard | generics, constraints, `iter.Seq`, zero values, `container/list` |
-| 2 | [4](problem_4/question.md) | Worker pool & pipelines | Hard | goroutines, channels, `select`, `context`, `WaitGroup`, leaks |
-| 3 | [5](problem_5/question.md) | Rate limiter + middleware | Hard | interfaces for DI, `time`, HTTP middleware, `httptest` |
-| 3 | [6](problem_6/question.md) | KV store with TTL + REST API | Hard | `RWMutex`, `net/http` routing, JSON, `synctest`, graceful shutdown |
-| 4 | [7](problem_7/question.md) | Concurrent web crawler | Hard | BFS, semaphores, `net/url`, `regexp`, HTTP client |
-| 4 | [8](problem_8/question.md) | Log analyzer CLI | Medium-Hard | parsing, `flag`, exit codes, testable `main`, percentiles |
-| 5 | [9](problem_9/question.md) | Generic pub/sub broker | Hard | channel ownership, closing, non-blocking send, race detector |
-| 5 | [10](problem_10/question.md) | Struct validator | Medium-Hard | `reflect`, struct tags, recursion, error aggregation |
-
-Each problem folder has `question.md` (the spec, hints, and stretch goals), `README.md` (how to run it),
-and `src/` (your code plus the tests).
-
-## Commands (from the repo root)
-
+## Quick start
 ```bash
-make                 # list all targets
-make test P=1        # run problem 1 tests (race detector on)
-make test P=1 V=1 RUN=TestTokenize
-make bench P=1       # benchmarks + allocations
-make cover P=1       # coverage
-make lint P=1        # gofmt + vet + golangci-lint
-make run P=6         # problems 6 and 8 have runnable programs
-make progress        # pass/fail table for every problem
-make test-all
+make doctor            # which tools are installed
+make setup             # Go modules, Python venv (uv), npm packages
+make test T=go P=1     # or: cd goLang && make test P=1
+make progress          # ✅/❌ for every problem in every track
 ```
+`T=` accepts `go`, `devops`, `genai`, `react`. Inside a track folder you can drop `T=`.
 
-## Tracking progress & trying different approaches (git)
+## 6-week plan (3h coding/day, plus your 3h study block, see SKILLS_ROADMAP.md)
+| Week | Days 1–5 (2 problems/day where small, 1 where marked hard) | Focus |
+|---|---|---|
+| 1 | Go 1–10 | Go fundamentals → concurrency → HTTP |
+| 2 | Go 11–21 | Resilience, distributed systems, protocols, perf, DB, Kafka semantics |
+| 3 | DevOps 1–7 | Linux, Git, Docker, K8s manifests & troubleshooting, Helm, Tanka |
+| 4 | DevOps 8–14 | GitOps, Terraform, CI/CD, controllers, networking, SLOs, IAM |
+| 5 | GenAI 1–8 | PII, tokenizer, chunking, BM25, vectors, attention, structured output, agents |
+| 6 | GenAI 9–13 + React 1–7 | Graph runtime, MCP, guardrails/evals, gateway, frameworks; frontend refresh |
 
-The first commit is tagged **`stubs`** (the untouched starter code).
+Slipping is fine. Depth beats coverage. After each problem: **"review <track> problem N"** with Claude, then
+**"evolve <track> problem N"** for a harder Level 2 when you want more.
 
-```bash
-make save P=2 MSG="ledger with single mutex"   # commit your work on problem 2
-make attempt P=2 NAME=rwmutex                  # new branch p2-rwmutex with problem 2 reset to the starter code
-make reset P=2                                 # throw away problem 2's code (tests are kept)
-git diff stubs -- problem_2/src                # everything you wrote
-git diff main p2-rwmutex -- problem_2/src      # compare two approaches
-```
+## How the repo works
+- `problem_N/src/` is **yours**. Tests live in `src/*_test.go` (Go) or `problem_N/tests/` (other tracks). Don't edit the tests.
+- Git tag **`stubs`** marks the original starter code:
+  `make reset P=N` restores it, `make attempt P=N NAME=x` branches off to try another approach, `make save P=N MSG=...` commits.
+- Shared Make targets live in `common.mk`; `scripts/progress.sh` builds the progress table.
+- `CLAUDE.md` tells Claude how to coach you (hints, reviews with a rubric, evolving problems, adding new ones).
 
-## Working with Claude
-See [CLAUDE.md](CLAUDE.md). Things to say:
-- **"hint for problem 4"**: a nudge, without the solution
-- **"review problem 4"**: graded review written to `problem_4/REVIEW.md`, and `PROGRESS.md` updated
-- **"evolve problem 4"**: adds a harder Level 2 to the problem, with new tests
-- **"new problem"**: generates problem 11+ aimed at your weakest rubric areas
-
-## Rules for yourself
-1. Don't edit the given `_test.go` files. Add your own tests in new files.
-2. Run `make test` with `-race` (it's the default). Passing once without `-race` doesn't count.
-3. Read the hints only after 20 minutes stuck.
-4. Before asking for a review: `make lint P=N`.
+## Notes for this machine
+- Your root disk was ~100% full when this was set up. `make setup` needs ~200 MB (`.venv` + `node_modules`), and Docker
+  problem 3 builds a small image. Free space first: `go clean -cache` (~3.7 GB), `docker system prune` (≈6 GB reclaimable).
+- DevOps live labs (`make live P=4|5`) need `minikube start`. Everything else runs offline after setup.

@@ -1,0 +1,27 @@
+# SYMPTOM: pod api-xxx  0/1  CrashLoopBackOff  (restarts: 7)
+# kubectl logs --previous:  "fatal: open /etc/app/config.yaml: no such file or directory"
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: api-config}
+data:
+  config.yaml: |
+    port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: api}}
+  template:
+    metadata: {labels: {app: api}}
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/acme/api:2.3.1
+        args: ["--config", "/etc/app/config.yaml"]
+        volumeMounts:
+        - {name: config, mountPath: /etc/config}
+      volumes:
+      - name: config
+        configMap: {name: api-config}

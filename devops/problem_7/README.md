@@ -1,0 +1,16 @@
+# Problem 7 — Tanka & Jsonnet: a DRY Kubernetes Library
+
+Read **[question.md](question.md)**, then edit the files in `src/`.
+Don't edit the provided tests in `tests/` (Go tests that check your configs/scripts); add your own tests in new files.
+
+Run from `devops/` (or from the repo root with `T=devops`, e.g. `make test T=devops P=7`):
+
+| What | Command |
+|---|---|
+| Run the checks | `make test P=7` |
+| Verbose / one check | `make test P=7 V=1 RUN=TestName` |
+| Start over (restore the starter files) | `make reset P=7` |
+| Try another approach on a new branch | `make attempt P=7 NAME=v2` |
+| Commit your progress | `make save P=7 MSG="..."` |
+
+Stuck? Ask Claude **"hint for devops problem 7"**. Done? Ask **"review devops problem 7"**.
