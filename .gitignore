@@ -1,0 +1,6 @@
+*.out
+*.test
+*.prof
+/bin/
+# local AI-DLC session state from global Claude hooks (contains transcripts)
+/aidlc/

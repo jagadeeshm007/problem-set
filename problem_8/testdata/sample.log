@@ -1,0 +1,11 @@
+2026-03-01T10:00:00Z level=INFO method=GET path=/api/users status=200 latency=120ms
+2026-03-01T10:00:01Z level=INFO method=GET path=/api/users status=200 latency=80ms
+2026-03-01T10:00:02Z level=ERROR method=POST path=/api/orders status=500 latency=1.5s
+this line is garbage
+2026-03-01T10:00:03Z level=INFO method=GET path=/api/users status=200 latency=300ms
+
+2026-03-01T10:00:04Z level=WARN method=GET path=/health status=200 latency=2ms
+2026-03-01T10:00:05Z level=INFO method=POST path=/api/orders status=201 latency=250ms
+2026-03-01T10:00:06Z level=INFO path=/api/users status=404 latency=5ms user=42
+2026-03-01T10:00:07Z level=ERROR method=GET path=/api/orders status=503 latency=30s
+2026-03-01T10:00:08Z level=INFO method=GET path=/api/users status=200 latency=95ms
