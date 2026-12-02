@@ -1,0 +1,35 @@
+---
+// A different innovation story on each visit (all candidates are rendered; a tiny script shows one).
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stories = (await getCollection('docs', (e) => /^stories\/[a-z]+\/.+/.test(e.id))).map((e) => ({
+	href: `${base}/${e.id}/`,
+	title: e.data.title,
+	desc: e.data.description,
+}));
+---
+<div class="ps-spotlight">
+	{stories.map((s, i) => (
+		<a class="ps-story" href={s.href} hidden={i !== 0}>
+			<span class="ps-kicker">Story spotlight</span>
+			<strong>{s.title}</strong>
+			<span>{s.desc}</span>
+		</a>
+	))}
+</div>
+<script>
+	const items = document.querySelectorAll<HTMLElement>('.ps-story');
+	if (items.length) {
+		const pick = Math.floor(Math.random() * items.length);
+		items.forEach((el, i) => (el.hidden = i !== pick));
+	}
+</script>
+<style>
+	.ps-story { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem 1.5rem; border-radius: 14px;
+		border: 1px solid var(--sl-color-hairline); border-inline-start: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-gray-7); text-decoration: none; color: var(--sl-color-white); }
+	.ps-story[hidden] { display: none; }
+	.ps-story strong { font-family: var(--ps-serif); font-weight: 500; font-size: 1.35rem; line-height: 1.25; }
+	.ps-story span:last-child { color: var(--sl-color-gray-3); }
+	.ps-kicker { font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--sl-color-accent); }
+</style>

@@ -1,0 +1,63 @@
+---
+// Builds the innovation-stories timeline from the stories' own frontmatter: add a story file and it appears here.
+import { getCollection } from 'astro:content';
+
+const CATS: Record<string, string> = {
+	data: 'Data & distributed systems',
+	infra: 'Infrastructure & reliability',
+	ai: 'AI & machine learning',
+	tools: 'Developer tools & the web',
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stories = (await getCollection('docs', (e) => /^stories\/[a-z]+\/.+/.test(e.id)))
+	.map((e) => ({
+		href: `${base}/${e.id}/`,
+		cat: e.id.split('/')[1],
+		year: String(e.data.sidebar?.label ?? '').split('·').pop()?.trim() ?? '',
+		name: String(e.data.sidebar?.label ?? e.data.title).split('·')[0].trim(),
+		order: e.data.sidebar?.order ?? 0,
+		desc: e.data.description,
+	}))
+	.sort((a, b) => a.order - b.order);
+---
+<div class="ps-filters" role="group" aria-label="Filter stories by category">
+	<button type="button" data-cat="all" aria-pressed="true">All ({stories.length})</button>
+	{Object.entries(CATS).map(([k, v]) => <button type="button" data-cat={k} aria-pressed="false">{v}</button>)}
+</div>
+<ol class="ps-timeline">
+	{stories.map((s) => (
+		<li data-cat={s.cat}>
+			<span class="ps-year">{s.year}</span>
+			<div>
+				<a href={s.href}>{s.name}</a> <span class="ps-cat">{CATS[s.cat]}</span>
+				<p>{s.desc}</p>
+			</div>
+		</li>
+	))}
+</ol>
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.ps-filters button');
+	buttons.forEach((b) =>
+		b.addEventListener('click', () => {
+			buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+			document.querySelectorAll<HTMLElement>('.ps-timeline li').forEach((li) => {
+				li.hidden = b.dataset.cat !== 'all' && li.dataset.cat !== b.dataset.cat;
+			});
+		}),
+	);
+</script>
+<style>
+	.ps-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+	.ps-filters button { font: inherit; line-height: 1.4; white-space: nowrap; margin: 0; font-size: var(--sl-text-sm); padding: 0.3rem 0.8rem; border-radius: 999px;
+		border: 1px solid var(--sl-color-hairline); background: var(--sl-color-black); color: var(--sl-color-gray-2); cursor: pointer; }
+	.ps-filters button[aria-pressed='true'] { background: var(--sl-color-accent); border-color: var(--sl-color-accent); color: var(--sl-color-black); }
+	.ps-timeline { list-style: none; padding: 0; margin: 0; border-inline-start: 2px solid var(--sl-color-hairline); }
+	.ps-timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.9rem 0 0.9rem 1rem; position: relative; margin: 0; }
+	.ps-timeline li::before { content: ''; position: absolute; left: -0.42rem; top: 1.35rem; width: 0.7rem; height: 0.7rem;
+		border-radius: 50%; background: var(--sl-color-accent); }
+	.ps-year { font-family: var(--ps-serif); color: var(--sl-color-accent); font-size: 1.05rem; padding-top: 0.1rem; }
+	.ps-timeline a { font-weight: 600; text-decoration: none; }
+	.ps-cat { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); margin-inline-start: 0.4rem; }
+	.ps-timeline p { margin: 0.25rem 0 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+	@media (max-width: 40rem) { .ps-timeline li { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

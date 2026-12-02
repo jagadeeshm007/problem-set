@@ -73,7 +73,17 @@ export default defineConfig({
 						group('11 · References', 'handbook/references'),
 					],
 				},
-				group('Innovation stories', 'stories'),
+				{
+					label: 'Innovation stories',
+					collapsed: true,
+					items: [
+						{ label: 'Timeline', slug: 'stories' },
+						group('Data & distributed systems', 'stories/data'),
+						group('Infrastructure & reliability', 'stories/infra'),
+						group('AI & machine learning', 'stories/ai'),
+						group('Developer tools & the web', 'stories/tools'),
+					],
+				},
 				{
 					label: 'Problems',
 					items: [
