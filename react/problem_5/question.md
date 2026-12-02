@@ -2,8 +2,8 @@
 
 **React Day 3 · Medium · ~1h15m**
 
-## Why this one is for you
-You built data grids for 10,000+ rows. TanStack Table **v9** (2026) changed the API: `useTable` replaces `useReactTable`, and
+## Why it matters
+Data grids are in every dashboard product. TanStack Table **v9** (2026) changed the API: `useTable` replaces `useReactTable`, and
 features and row models are registered **explicitly** with `tableFeatures({...})`, which makes them tree-shakeable. Learning v9 now
 puts you ahead. The package ships its own docs: `react/node_modules/@tanstack/react-table/skills/` and
 `node_modules/@tanstack/table-core/skills/table-features/`.

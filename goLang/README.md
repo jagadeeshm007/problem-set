@@ -32,8 +32,8 @@ Run from `goLang/`: `make test P=1` (or from the root: `make test T=go P=1`). In
 | 25 | [gRPC interceptors](problem_25/question.md) | Medium-Hard | W3C traceparent, retries + full jitter, recovery, status codes |
 | 26 | [Auth from first principles](problem_26/question.md) | Medium-Hard | JWT verification, alg confusion, PKCE, Zanzibar ReBAC |
 
-Problems 14, 17 and 21 mirror your production work (Redis, the Go rewrite, Kafka). 22–26 are the senior-level internals
-(storage, consensus, databases, RPC, auth) that system-design rounds probe. Read their "Why this one is for you" sections.
+Problems 14, 17 and 21 mirror common production work (Redis, performance tuning, Kafka). 22–26 are the senior-level internals
+(storage, consensus, databases, RPC, auth) that system-design rounds probe. Each question.md starts with "Why it matters".
 
 ```bash
 make test P=4            # race detector on (problem 17 runs without -race because of its alloc budgets)

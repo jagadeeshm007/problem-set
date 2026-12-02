@@ -11,7 +11,7 @@ quotes, define the output, and say what to do when unsure. Current models follow
 emphasis ("CRITICAL: You MUST") now causes overtriggering rather than compliance.
 
 ## What you write — `src/prompts/`
-`code_review_system.md`, `extract_call.md` (your compliance-judge domain), `long_doc_qa.md`, `CLAUDE.md` (for a Go service).
+`code_review_system.md`, `extract_call.md` (a sales-call compliance judge), `long_doc_qa.md`, `CLAUDE.md` (for a Go service).
 `make test P=7` checks the structure; **"review claude problem 7"** grades quality against the rubric below.
 
 ## Rubric (Claude uses this)

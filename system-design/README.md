@@ -1,19 +1,19 @@
-# System-Design Track: 8 designs from your own production world
+# System-Design Track: 8 designs from real production systems
 
 System design decides the level you're hired at (associate vs senior). Each prompt is a 45-minute interview built on
-systems you've run or are expected to defend: rate limiting (Redis), chat, feeds, YOUR analytics pipeline (Kafka →
-Parquet/ClickHouse), YOUR LLM gateway, a UPI-scale ledger, multi-tenant RAG, and a Temporal-style scheduler.
+systems engineers actually run: rate limiting (Redis), chat, feeds, an analytics pipeline (Kafka → Parquet/ClickHouse),
+an LLM gateway, a UPI-scale ledger, multi-tenant RAG, and a Temporal-style scheduler.
 
 | # | Design | Level | Where it connects |
 |---|---|---|---|
-| 1 | [Distributed rate limiter](problem_1/question.md) | Medium | go 5, Redis at work |
+| 1 | [Distributed rate limiter](problem_1/question.md) | Medium | go 5, Redis |
 | 2 | [Real-time chat & notifications](problem_2/question.md) | Medium-Hard | go 14, WebSockets |
 | 3 | [News feed / timeline](problem_3/question.md) | Medium-Hard | caching, fan-out |
-| 4 | [Analytics ingestion & query store](problem_4/question.md) | Hard | **your Kafka → Parquet → ClickHouse pipeline**, go 21 |
-| 5 | [Internal LLM platform / gateway](problem_5/question.md) | Hard | **your model gateway**, GenAI 12 |
+| 4 | [Analytics ingestion & query store](problem_4/question.md) | Hard | Kafka → Parquet → ClickHouse, go 21 |
+| 5 | [Internal LLM platform / gateway](problem_5/question.md) | Hard | GenAI 12 |
 | 6 | [Payment ledger & wallet](problem_6/question.md) | Hard | go 2, 24, judgment 1 |
-| 7 | [Multi-tenant RAG for 10k customers](problem_7/question.md) | Hard | **your RAG assistant**, GenAI 3–5 |
-| 8 | [Job scheduler / durable workflows](problem_8/question.md) | Hard | **Temporal**, go 13, 23 |
+| 7 | [Multi-tenant RAG for 10k customers](problem_7/question.md) | Hard | GenAI 3–5 |
+| 8 | [Job scheduler / durable workflows](problem_8/question.md) | Hard | Temporal, go 13, 23 |
 
 ## Workflow per design
 1. 45-minute timer → write `problem_N/src/DESIGN.md` (sections from [TEMPLATE.md](TEMPLATE.md)).

@@ -2,11 +2,10 @@
 
 **GenAI Day 1 · Medium · ~1h30m**
 
-## Why
-Tokens are the unit of LLM cost, context limits, latency and many weird bugs: why is "strawberry" hard to spell,
-why do Telugu/Hindi cost 3–5× more tokens than English (relevant to your 10-Indian-language pipeline), why do
-token caps in your model gateway need an estimate *before* you call the model? Building BPE once (like Karpathy's
-`minbpe`) makes all of that click.
+## Why it matters
+Tokens are the unit of LLM cost, context limits, latency and many weird bugs: why is "strawberry" hard to spell, why do
+Telugu and Hindi cost 3–5× more tokens than English, and why do token caps need an estimate *before* you call the
+model? Building BPE once (like Karpathy's `minbpe`) makes all of that click.
 
 ## What you implement — `src/bpe.py`
 `train`, `encode`, `decode`, `register_special`, `to_dict`/`from_dict`. The tie-break rule matters (the tests use the

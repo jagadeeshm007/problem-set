@@ -1,8 +1,7 @@
 # Capstone: `llmgw`, a production-grade LLM gateway in Go
 
-One portfolio project that pulls the tracks together and that you can demo, deploy and defend line by line. It is
-the system you already describe on your resume (a model gateway with token caps), rebuilt in the open with everything
-the problem sets taught you. Build it in your own public repo, not in this one.
+One portfolio project that pulls the tracks together and that you can demo, deploy and defend line by line. Most
+companies using LLMs build one (token caps, routing, fallback, cost attribution), so it's a system worth knowing end to end. Build it in your own public repo, not in this one.
 
 **Why this project:** it hits backend (Go, Postgres, Redis), platform (Kubernetes, GitOps, SLOs) and AI infra
 (token economics, streaming, evals) at once. Recruiters can run it, and interviewers can drill into any layer.

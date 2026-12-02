@@ -2,11 +2,11 @@
 
 **GenAI Day 2 · Medium · ~1h15m**
 
-## Why this one is for you
-Your assistant maps natural language to 500+ event types. Queries like `user_signup` or `E5003` are **exact
-identifiers**, where BM25 often beats embeddings. "Hybrid search" (problem 5) only works if you understand the lexical
-half. And you can't improve a retriever you don't measure: recall@k, MRR and nDCG are what you report when someone
-asks "how good is your RAG?".
+## Why it matters
+Many retrieval queries contain **exact identifiers**: event names like `user_signup`, error codes like `E5003`, SKUs.
+There BM25 often beats embeddings, and "hybrid search" (problem 5) only works if you understand the lexical half. You
+also can't improve a retriever you don't measure: recall@k, MRR and nDCG are what you report when someone asks "how
+good is your RAG?".
 
 ## What you implement — `src/retrieval.py`
 `tokenize`, a `BM25` index (add/replace, metadata filters, deterministic ordering), and `precision_at_k`, `recall_at_k`,

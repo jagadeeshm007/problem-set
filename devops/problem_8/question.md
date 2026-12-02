@@ -2,10 +2,10 @@
 
 **DevOps Day 4 · Medium · ~1h15m**
 
-## Why this one is for you
-You deploy through ArgoCD. The next level is designing the **GitOps repo**: how apps bootstrap,
-how prod differs from dev, how you stop a team from deploying into `kube-system`, how DB migrations run before
-the new pods, and how you scale to N environments without N copy-pasted files.
+## Why it matters
+Deploying through ArgoCD is common; designing the **GitOps repo** is the next level: how apps bootstrap, how prod differs
+from dev, how you stop a team from deploying into `kube-system`, how DB migrations run before the new pods, and how
+you scale to N environments without N copy-pasted files.
 
 ## Task — write the YAML in `src/` (repo `https://github.com/acme/gitops.git`, chart at `charts/orders`)
 | File | Requirements |

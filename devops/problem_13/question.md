@@ -2,11 +2,11 @@
 
 **DevOps Day 7 · Hard · ~2h**
 
-## Why this one is for you
-You keep golden-signal dashboards in Grafana and handle on-call. The step from on-call engineer to SRE is
-**SLO-based alerting**: alerting on how fast the error budget burns instead of on CPU > 80%. Then you page on what
-users feel, and you stop the 3am false alarms. Interviewers ask for the math ("99.9% over 30 days = how many minutes?",
-"why 14.4?"). This problem drills it, then has you build the metrics side by hand so the Prometheus data model sticks.
+## Why it matters
+Most teams have golden-signal dashboards and noisy alerts. The step from on-call engineer to SRE is **SLO-based
+alerting**: alerting on how fast the error budget burns instead of on CPU > 80%. Then you page on what users feel,
+and the 3am false alarms stop. Interviewers ask for the math ("99.9% over 30 days = how many minutes?", "why 14.4?").
+This problem drills it, then has you build the metrics side by hand so the Prometheus data model sticks.
 
 ## Part A — `src/slo.go`
 `ErrorBudget`, `BurnRate`, `BudgetRemaining`, `Evaluate` (multi-window multi-burn-rate: a rule fires only when **both**

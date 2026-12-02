@@ -2,12 +2,12 @@
 
 **DevOps Day 6 · Hard · ~2h30m**
 
-## Why this one is for you
-You want to "dive deep on controllers and operators". Before kubebuilder, learn what it generates *for*:
-the **reconcile loop**. Every operator (ArgoCD, cert-manager, Strimzi, your future ones) is: watch → enqueue
-keys → reconcile desired vs actual, idempotently → requeue with backoff. Doing it in plain Go against a fake API
-(provided in `src/fakeapi.go`) makes the ideas stick: level-triggered vs edge-triggered, finalizers,
-optimistic concurrency, observedGeneration, drift correction, work-queue dedupe.
+## Why it matters
+To dive deep on controllers and operators, start before kubebuilder with what it generates code *for*: the
+**reconcile loop**. Every operator (ArgoCD, cert-manager, Strimzi, the ones you'll write) is: watch → enqueue keys →
+reconcile desired vs actual, idempotently → requeue with backoff. Doing it in plain Go against a fake API (provided in
+`src/fakeapi.go`) makes the ideas stick: level-triggered vs edge-triggered, finalizers, optimistic concurrency,
+observedGeneration, drift correction, work-queue dedupe.
 
 ## Task — `src/controller.go`
 1. **`Reconciler.Reconcile(ctx, name)`**: the 5 rules in the doc comment. It must be idempotent (zero writes when

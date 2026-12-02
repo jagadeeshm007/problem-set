@@ -2,8 +2,9 @@
 
 **Hard · 45 min** (then 15 min of follow-ups with Claude)
 
-## Why
-Temporal is on your resume. Explain how durable execution works underneath: leases, at-least-once + idempotent activities, timers at scale, history replay.
+## Why it matters
+Temporal-style durable execution is behind modern job platforms and agent runtimes. Explain how it works underneath:
+leases, at-least-once + idempotent activities, timers at scale, history replay.
 
 ## Prompt
 Design a platform where teams schedule jobs (cron + one-off + delayed) and multi-step workflows with retries, timeouts and human approvals; jobs run on workers that can crash anytime.

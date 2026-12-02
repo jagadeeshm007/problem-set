@@ -2,9 +2,9 @@
 
 **React Day 2 · Medium · ~1h**
 
-## Why
-TanStack Query is on your resume, and your dashboards serve enterprise clients. The deep questions: query keys,
-staleTime vs gcTime, retries, and especially **optimistic updates with rollback**, where most implementations have race bugs.
+## Why it matters
+TanStack Query powers most modern React data layers. The deep questions: query keys, staleTime vs gcTime, retries,
+and especially **optimistic updates with rollback**, where most implementations have race bugs.
 
 ## Task — `src/todos.ts`
 `fetchTodos`/`createTodo` (fetch + HTTP error handling), `useTodos` (useQuery), `useAddTodo` (useMutation with the exact

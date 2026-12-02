@@ -1,0 +1,13 @@
+# CLAUDE.local.md: your learner profile (copy to CLAUDE.local.md; it's gitignored)
+
+Claude Code loads this file automatically next to CLAUDE.md. Fill it in so hints, reviews, mock interviews and new
+problems are tailored to you. Keep personal details here, never in tracked files.
+
+## Who you're coaching (personalize hints, reviews and mock interviews to this)
+- Role and experience: <e.g. backend engineer, 2 years, Go + TypeScript>
+- Production experience worth defending in interviews: <systems you built or ran, with numbers>
+- GenAI / ML work: <projects, frameworks>
+- Certifications / strengths: <…>
+- Region (affects examples, e.g. PII formats, currency): <…>
+- Learning style and time per day: <e.g. test-driven, 3h coding + 2h reading>
+- Goal: <target role/level and timeline>

@@ -2,10 +2,10 @@
 
 **DevOps Day 5 · Medium-Hard · ~1h30m**
 
-## Why this one is for you
-You run GitHub Actions CI/CD. Since the 2025 `tj-actions/changed-files` compromise, interviewers ask about
-**pipeline supply-chain security**: pinned actions, least-privilege tokens, OIDC instead of static cloud keys,
-protected environments, `pull_request_target` dangers. This problem makes you write both pipelines with every one of those controls.
+## Why it matters
+Since the 2025 `tj-actions/changed-files` compromise, interviewers ask about **pipeline supply-chain security**:
+pinned actions, least-privilege tokens, OIDC instead of static cloud keys, protected environments, and the dangers of
+`pull_request_target`. This problem makes you write both pipelines with every one of those controls.
 
 ## Task — `src/.github/workflows/`
 **`ci.yml`** for a Go service:

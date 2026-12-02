@@ -23,6 +23,6 @@ Ask 3 design questions (e.g. "how would this behave with 1M docs / 10 providers 
 ## Candidate new problems
 HNSW from scratch · cross-encoder re-ranking with a tiny numpy model · semantic chunking with embeddings ·
 prompt/version registry with A/B evals · streaming partial-JSON renderer · speech pipeline
-(VAD segmentation, diarization merge) for the compliance project · Text-to-SQL with guardrails (read-only, LIMIT, schema linking) ·
+(VAD segmentation, diarization merge) for call-compliance analysis · Text-to-SQL with guardrails (read-only, LIMIT, schema linking) ·
 KV-cache prefix sharing (evolve 14) · MCP sampling/elicitation (evolve 17) ·
 reward modelling / DPO loss in numpy (evolve 18).

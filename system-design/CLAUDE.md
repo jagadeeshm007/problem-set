@@ -20,4 +20,4 @@ time, adapting to weak answers. Interrupt rambling. End with a hire/no-hire sign
 ## Candidates for new designs
 Distributed cache (Redis Cluster internals) · object storage (S3-like) · search autocomplete · ride matching / geo index ·
 video upload + transcoding pipeline · feature-flag service · CI/CD system (artifact store, runners) · observability stack
-(Prometheus/Loki/Mimir at scale) · web crawler · ad click aggregation · speech-compliance pipeline (your Whisper project).
+(Prometheus/Loki/Mimir at scale) · web crawler · ad click aggregation · speech-compliance pipeline (Whisper, multilingual).

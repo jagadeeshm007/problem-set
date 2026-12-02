@@ -2,11 +2,11 @@
 
 **GenAI Day 5 · Hard · ~2h**
 
-## Why this one is for you
-Your analytics assistant runs on **LangGraph**. Using it is one skill; being able to explain its execution model is
-what separates senior candidates: "What is a reducer? Why does `messages` use `add`? How do checkpoints enable
-human-in-the-loop and time travel? What's a thread? Why is there a recursion limit?" You also used **Temporal** for
-durable workflows, and checkpoint/resume here is the same idea in miniature.
+## Why it matters
+LangGraph is a common way to build agents. Using it is one skill; explaining its execution model is what separates
+senior candidates: "What is a reducer? Why does `messages` use `add`? How do checkpoints enable human-in-the-loop and
+time travel? What's a thread? Why is there a recursion limit?" Durable-workflow engines like **Temporal** rest on the
+same idea, and checkpoint/resume here is that idea in miniature.
 
 ## What you implement — `src/graph.py`
 `StateGraph` (nodes, edges, conditional edges, reducers, compile-time validation) → `CompiledGraph`

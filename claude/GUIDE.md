@@ -203,6 +203,6 @@ review it, and still review it yourself. The judgment track is the practice for 
 - **Days 5–6**: §5–7, lab 4. Use your plugin for a week; tune the skill descriptions when they don't trigger.
 - **Day 7**: §8, lab 5. Run a real headless review on one of your solved problems.
 - **Day 8**: §9, lab 6. Run your workflow over a whole track.
-- **Days 9–10**: §10, lab 7. Rewrite your work project's CLAUDE.md the same way.
+- **Days 9–10**: §10, lab 7. Rewrite a real project's CLAUDE.md the same way.
 - **Days 11–13**: §11, lab 8 (two runs, then the journal).
 - **Day 14**: mock interview ("mock interview claude") + write a blog post (see `../capstone/WRITING.md`).

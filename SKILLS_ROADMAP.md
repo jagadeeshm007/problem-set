@@ -1,25 +1,28 @@
-# Skills Roadmap: from your resume to senior-level depth
+# Skills Roadmap: from mid-level to senior backend / platform / AI-infra engineer
 
-Built from your resume. Two goals: (1) **defend every bullet** in interviews with first-principles depth, and
-(2) **close the gaps** that separate a strong ~1.5-year engineer from a senior backend / platform / AI-infra engineer.
+Two goals: (1) **defend every claim on your resume** with first-principles depth, and (2) **close the gaps** that separate
+a strong early-career engineer from a senior backend / platform / AI-infrastructure engineer.
 
 ---
 
-## 1. Defend your resume: what each claim will be probed on
+## 1. Common resume claims and how interviewers probe them
 
-| Resume claim (paraphrased) | What interviewers dig into | Drill it here |
+Find the rows that match your own experience and make the answers yours (put your numbers in `CLAUDE.local.md`).
+
+| Typical claim | What interviewers dig into | Drill it here |
 |---|---|---|
-| Rewrote JVM services in Go: p99 −32%, memory −84%, startup 9s→1s | pprof workflow, escape analysis, GC (GOGC/GOMEMLIMIT), allocation budgets, why the JVM used more RAM, how you *measured* (load tests, percentiles) | Go 17, Go 16, devops 4 (GOMEMLIMIT), devops 13 (histograms) |
-| Idempotent Go service, safe retries, Kafka → Parquet → GCS/S3, 40 consumers, lag ~0 | delivery semantics, commit timing, rebalances, idempotency keys, DLQ, backoff+jitter, exactly-once *effects*, object naming for idempotent writes, lag alerting | Go 21, Go 11, Go 15, devops 13 |
-| Redis 21 nodes ~9M cmd/s, ClickHouse ~20K rows/s, Kafka groups up to 116 consumers | Redis single-threaded model, pipelining, cluster slots vs consistent hashing, hot keys, eviction; ClickHouse MergeTree & batching; partitions vs consumers | Go 14, Go 12, Go 6, Go 20 |
-| Zero-downtime rollouts on GKE/EKS via GitOps (ArgoCD, Helm, Tanka), GitHub Actions, Terraform (IAM, secrets) | rollout mechanics, probes, preStop, PDBs, maxUnavailable, sync waves/hooks, promotion, IRSA/Workload Identity, OIDC from CI, secret management | devops 4, 6, 7, 8, 9, 10, 14 |
-| 100+ incidents on call, RCA + postmortems | your triage process, a concrete incident story (STAR), SLOs & burn-rate alerting, blameless postmortems, preventing repeats | devops 1, 5, 13 + §5 behavioral |
-| Agentic analytics assistant: RAG, LangGraph, Chroma, guardrails, injection detection, PII masking | retrieval quality & evals, chunking, hybrid search, agent loop control, interrupts, injection defense in depth, PII pipeline placement | GenAI 1, 3, 4, 5, 8, 9, 11, 13 |
-| Compliance platform: Whisper, 10 Indian languages, LLM judge with strict JSON schema, model gateway with token caps & rate limits, evals in CI | structured output reliability, judge validation/bias, tokenization cost across languages, gateway design, eval-gated deploys | GenAI 2, 7, 11, 12 |
-| Agentic RAG: Go gateway, tool registry, Keycloak, Vault, Temporal, MCP | tool calling protocol, MCP spec (2026-07-28 changes!), durable execution vs checkpoints, service-to-service auth | GenAI 8, 9, 10; Go 16 |
-| React/TS dashboards, virtualized grid for 10k+ rows, TanStack Query, Zustand | virtualization math, re-render control, server vs client state, optimistic updates | React 2, 3, 5, 7 |
+| "Rewrote services in Go: lower p99 and memory" | pprof workflow, escape analysis, GC (GOGC/GOMEMLIMIT), allocation budgets, how you *measured* (load tests, percentiles) | Go 17, Go 16, devops 4 (GOMEMLIMIT), devops 13 (histograms) |
+| "Idempotent consumers, safe retries, Kafka → Parquet → object storage" | delivery semantics, commit timing, rebalances, idempotency keys, DLQ, backoff+jitter, exactly-once *effects*, object naming for idempotent writes, lag alerting | Go 21, Go 11, Go 15, devops 13 |
+| "Ran Redis / ClickHouse / Kafka at scale" | Redis single-threaded model, pipelining, cluster slots vs consistent hashing, hot keys, eviction; ClickHouse MergeTree & batching; partitions vs consumers | Go 14, Go 12, Go 6, Go 20, Go 22 |
+| "Zero-downtime rollouts via GitOps (ArgoCD, Helm, Tanka), Terraform" | rollout mechanics, probes, preStop, PDBs, maxUnavailable, sync waves/hooks, promotion, IRSA/Workload Identity, OIDC from CI, secret management | devops 4, 6, 7, 8, 9, 10, 14 |
+| "On call, RCAs and postmortems" | your triage process, a concrete incident story (STAR), SLOs & burn-rate alerting, blameless postmortems, preventing repeats | devops 1, 5, 13, judgment 4–6 + §5 behavioral |
+| "Built a RAG / agent assistant with guardrails and PII masking" | retrieval quality & evals, chunking, hybrid search, agent loop control, interrupts, injection defense in depth, PII pipeline placement | GenAI 1, 3, 4, 5, 8, 9, 11, 13 |
+| "LLM judge with strict JSON, model gateway with token caps, evals in CI" | structured output reliability, judge validation/bias, tokenization cost across languages, gateway design, eval-gated deploys | GenAI 2, 7, 11, 12, 16 |
+| "Agents with tools, MCP, durable workflows (Temporal), auth (Keycloak/Vault)" | tool calling protocol, MCP spec (2026-07-28 changes), durable execution vs checkpoints, OAuth/PKCE, service-to-service auth | GenAI 8, 9, 10, 15, 17; Go 16, 26 |
+| "React dashboards with large virtualized grids" | virtualization math, re-render control, server vs client state, optimistic updates | React 2, 3, 5, 7 |
 
-**Exercise:** for each row, write a 60-second answer and a 5-minute deep-dive answer in your notes. Then ask Claude for a **"mock interview"** on it.
+**Exercise:** for each row that applies to you, write a 60-second answer and a 5-minute deep-dive answer. Then ask
+Claude for a **"mock interview"** on it.
 
 ---
 
@@ -33,12 +36,12 @@ Built from your resume. Two goals: (1) **defend every bullet** in interviews wit
 2. **Database internals.** Postgres: B-tree vs GIN/BRIN indexes, `EXPLAIN ANALYZE`, MVCC, isolation levels & anomalies,
    vacuum, connection pooling (pgbouncer). ClickHouse: MergeTree parts/merges, ORDER BY keys, materialized views. Redis: persistence (RDB/AOF), cluster.
 3. **Kubernetes internals → CKA.** Scheduler, kubelet, kube-proxy/iptables/IPVS/eBPF (Cilium), etcd, controllers (devops 11), RBAC,
-   NetworkPolicy, storage (CSI, PV/PVC), upgrades. CKA is hands-on and maps directly to your daily work.
+   NetworkPolicy, storage (CSI, PV/PVC), upgrades. CKA is hands-on and maps directly to daily platform work.
 
 ### P1: differentiators for platform/SRE roles
 4. **Observability engineering.** OpenTelemetry (traces + metrics + logs, context propagation), exemplars, tail sampling,
    SLO tooling (Sloth/Pyrra), high-cardinality pitfalls. (devops 13, Go 16)
-5. **Cloud depth.** Upgrade AWS CCP → **AWS Solutions Architect Associate**: VPC design, IAM evaluation (devops 14), EKS networking,
+5. **Cloud depth.** **AWS Solutions Architect Associate**: VPC design, IAM evaluation (devops 14), EKS networking,
    S3 consistency/lifecycle, SQS/SNS/Kinesis vs Kafka. GCP equivalents for GKE (Workload Identity, GCLB).
 6. **Security.** Supply chain (SLSA, provenance, cosign, SBOMs), secret management (Vault, External Secrets), OWASP top 10 for APIs,
    **OWASP Top 10 for LLM apps** (injection, data leakage, excessive agency).
@@ -50,16 +53,16 @@ Built from your resume. Two goals: (1) **defend every bullet** in interviews wit
 
 ### P3: keep sharp
 10. **DSA in Go under time pressure.** 3 timed problems/week in Go (Go 19 patterns), focusing on graphs, heaps, intervals, DP.
-11. **gRPC & protobuf** (it's on your resume): streaming RPCs, deadlines, interceptors, error codes. Build a gRPC version of Go 14 or Go 20 as a stretch.
+11. **gRPC & protobuf**: streaming RPCs, deadlines, interceptors, error codes. Build a gRPC version of Go 14 or Go 20 as a stretch.
 
 ---
 
 ## 3. Certifications (in order, with why)
-| Cert | Why for you | When |
+| Cert | Why | When |
 |---|---|---|
 | **CKA** (Certified Kubernetes Administrator) | Validates daily GKE/EKS work; hands-on exam; most requested for platform/SRE | After devops track (≈ week 5–8) |
-| **AWS Solutions Architect – Associate** | Natural upgrade from Cloud Practitioner; system-design vocabulary | Month 3 |
-| **HashiCorp Terraform Associate** | Quick win; matches your IaC claims | Any time (1–2 weeks of study) |
+| **AWS Solutions Architect – Associate** | Natural next step after Cloud Practitioner; system-design vocabulary | Month 3 |
+| **HashiCorp Terraform Associate** | Quick win for anyone doing IaC | Any time (1–2 weeks of study) |
 | CKS or CKAD (optional) | CKS if you go security/platform; CKAD if you stay app-side | Later |
 
 ---
@@ -78,13 +81,13 @@ Rotate weekly. Each item is chosen because it maps to a gap above.
 ---
 
 ## 5. Behavioral prep (don't skip: senior loops weigh it heavily)
-Prepare 6 STAR stories from your real work, each with numbers:
+Prepare 6 STAR stories from your own work, each with numbers:
 1. The production incident you're proudest of resolving (detection → mitigation → RCA → prevention).
-2. The Go rewrite: how you convinced people, measured, and rolled out safely.
+2. A big technical change you drove: how you convinced people, measured, and rolled out safely.
 3. A disagreement with a client or teammate on scope or priority.
-4. Owning something end-to-end (the dashboard used by 20+ enterprise clients).
+4. Owning something end-to-end, from request to production and users.
 5. A mistake you caused and what you changed afterward.
-6. Mentoring (you trained 300+ students: leadership signal).
+6. Mentoring or teaching others (a leadership signal).
 
 ---
 

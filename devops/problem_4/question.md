@@ -2,11 +2,10 @@
 
 **DevOps Day 2 · Hard · ~2h**
 
-## Why this one is for you
-Your resume claims **zero-downtime rollouts on GKE and EKS**. The follow-up questions are always: *which*
-settings make a rollout zero-downtime? Readiness gates, `maxUnavailable: 0`, preStop hooks, PDBs during node
-drains, graceful SIGTERM handling. Writing every field yourself (instead of copying a Helm chart) is how you
-learn exactly what each one does.
+## Why it matters
+"Zero-downtime rollouts" is easy to claim. The follow-up is always: *which* settings make a rollout zero-downtime?
+Readiness gates, `maxUnavailable: 0`, preStop hooks, PDBs during node drains, graceful SIGTERM handling. Writing every
+field yourself (instead of copying a Helm chart) is how you learn exactly what each one does.
 
 ## Task — write `src/k8s/*.yaml` for the `orders` service
 Namespace `orders`, image `ghcr.io/acme/orders:1.4.2`, port 8080, endpoints `/healthz` (liveness) and `/readyz`

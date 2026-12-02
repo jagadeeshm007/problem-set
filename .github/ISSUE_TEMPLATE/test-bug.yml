@@ -1,0 +1,19 @@
+name: Test bug
+description: A provided test is wrong, flaky, or hangs
+labels: [bug, tests]
+body:
+  - type: input
+    id: problem
+    attributes: {label: Problem, placeholder: "goLang/problem_11"}
+    validations: {required: true}
+  - type: textarea
+    id: command
+    attributes: {label: Command and output, description: "e.g. make test T=go P=11 V=1", render: shell}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why you think the test (not your code) is wrong}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: Environment, placeholder: "OS, Go/Python/Node versions"}

@@ -2,9 +2,8 @@
 
 **Day 10 · Medium · ~1h30m (timebox 10–15 min per function)**
 
-## Why this one is for you
-You already have 500+ LeetCode problems and a CodeChef 3★ rating, so the algorithms aren't new. What
-interviewers at Go shops notice is whether your **Go** is clean under time pressure: `container/heap`
+## Why it matters
+If you've done a lot of LeetCode, the algorithms aren't new. What interviewers at Go shops notice is whether your **Go** is clean under time pressure: `container/heap`
 without fumbling the interface, maps of structs, no accidental input mutation, rune-correct strings,
 and naming that reads well.
 

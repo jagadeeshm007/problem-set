@@ -2,11 +2,10 @@
 
 **DevOps Day 4 · Medium-Hard · ~1h30m**
 
-## Why this one is for you
-Your resume lists **Tanka** next to Helm and ArgoCD. Jsonnet is the part people find hard: lazy objects,
-hidden fields (`::`), `+:` deep-merge, `super`, and building mixins. Grafana Labs and many SRE teams run
-Tanka because it scales to hundreds of environments without copy-paste. Interviewers who see it on a resume
-will ask: "Why Tanka instead of Helm? Show me a mixin."
+## Why it matters
+**Tanka** (Jsonnet) is what Grafana Labs and many SRE teams use instead of, or next to, Helm, because it scales to
+hundreds of environments without copy-paste. Jsonnet is the part people find hard: lazy objects, hidden fields (`::`),
+`+:` deep-merge, `super`, and building mixins. Expect: "Why Tanka instead of Helm? Show me a mixin."
 
 ## Task
 1. **`src/lib/app.libsonnet`**: a library with

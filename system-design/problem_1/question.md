@@ -2,8 +2,9 @@
 
 **Medium · 45 min** (then 15 min of follow-ups with Claude)
 
-## Why
-You built a token bucket in Go (go problem 5) and run Redis at millions of ops/s. This is the most common design warm-up, and the follow-ups go deep: atomicity, multi-region, hot keys.
+## Why it matters
+The most common design warm-up, and the follow-ups go deep: atomicity, multi-region accuracy, hot keys, and what
+happens when Redis is down. Go problem 5 builds the single-node token bucket.
 
 ## Prompt
 Design the rate limiter for a public API gateway: per-API-key and per-IP limits (e.g. 1,000 req/min per key, bursts allowed), configurable per plan, enforced across 40 gateway pods in 3 regions.

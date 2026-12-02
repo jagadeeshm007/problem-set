@@ -2,11 +2,11 @@
 
 **Day 11 · Hard · ~2h**
 
-## Why this one is for you
-Your resume says *"idempotent Go service with safe retries… 40 consumers holding lag near zero"*. Expect
-an interviewer to dig in: "What delivery guarantee do you have? When do you commit? What happens on a
-rebalance mid-batch? How is it idempotent? Where do poison messages go? Why is ordering only per partition?"
-This problem makes you implement exactly those semantics, against a provided in-memory broker.
+## Why it matters
+"Idempotent consumers with safe retries and near-zero lag" is a common backend claim. Expect an interviewer to dig in:
+"What delivery guarantee do you have? When do you commit? What happens on a rebalance mid-batch? How is it idempotent?
+Where do poison messages go? Why is ordering only per partition?" This problem makes you implement exactly those
+semantics, against a provided in-memory broker.
 
 ## What's given — `src/broker.go` (read it, don't edit it)
 Partitioned topics, key → partition hashing, `Fetch`, and per-group `Commit`/`Committed` offsets.

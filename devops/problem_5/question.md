@@ -2,11 +2,10 @@
 
 **DevOps Day 3 · Medium-Hard · ~1h45m**
 
-## Why this one is for you
-"A pod is in CrashLoopBackOff. Walk me through it." is the single most common SRE/K8s interview
-question, and senior rounds go scenario by scenario: Pending, ImagePullBackOff, OOMKilled, no endpoints,
-readiness failures, ingress 404s, stuck rollouts. You've lived through these on call. Now make the
-**diagnosis process** crisp and repeatable.
+## Why it matters
+"A pod is in CrashLoopBackOff. Walk me through it." is the single most common SRE/K8s interview question, and
+senior rounds go scenario by scenario: Pending, ImagePullBackOff, OOMKilled, no endpoints, readiness failures,
+ingress 404s, stuck rollouts. Make the **diagnosis process** crisp and repeatable.
 
 ## Task
 Each file in `src/broken/` has a header comment with the **symptom**: what `kubectl get`/`describe`/`logs`

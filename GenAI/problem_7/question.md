@@ -2,11 +2,11 @@
 
 **GenAI Day 4 · Medium-Hard · ~1h45m**
 
-## Why this one is for you
-Your compliance project relies on *"one LLM judge call with a strict JSON schema"*, and your analytics assistant
-turns language into chart configs. The failure modes are real: prose around the JSON, fences, wrong enum values,
-missing fields, and partial tool-call arguments spread across stream chunks. Native structured output (JSON mode,
-schema-constrained decoding) reduces these, but you still need **validation + bounded repair** and a correct streaming parser.
+## Why it matters
+LLM judges, extractors and "natural language → config" features all depend on reliable structured output. The failure
+modes are real: prose around the JSON, code fences, wrong enum values, missing fields, and tool-call arguments split
+across stream chunks. Native structured output (JSON mode, schema-constrained decoding) reduces these, but you still
+need **validation + bounded repair** and a correct streaming parser.
 
 ## What you implement — `src/structured.py`
 `extract_json` (brace matching that respects strings) · `validate` (JSON Schema subset with precise `$.a.b[2]` paths) ·

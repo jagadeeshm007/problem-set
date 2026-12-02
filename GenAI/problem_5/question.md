@@ -2,10 +2,10 @@
 
 **GenAI Day 3 · Medium-Hard · ~1h45m**
 
-## Why this one is for you
-You used Chroma over 500+ event types. What happens inside it? Interviewers ask: "Cosine vs dot product? How does ANN
-trade recall for speed? HNSW vs IVF vs LSH? How do you fuse BM25 + vectors? Why are my top-5 chunks all near-duplicates?"
-Build each piece in numpy and you can answer from first principles.
+## Why it matters
+Vector databases (Chroma, pgvector, Qdrant) are black boxes until you build the pieces. Interviewers ask: "Cosine vs dot
+product? How does ANN trade recall for speed? HNSW vs IVF vs LSH? How do you fuse BM25 and vectors? Why are my top-5
+chunks all near-duplicates?" Build each piece in numpy and you can answer from first principles.
 
 ## What you implement — `src/vectors.py`
 - `normalize`, `cosine_topk` (vectorized, `argpartition`)

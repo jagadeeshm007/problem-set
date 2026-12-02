@@ -2,10 +2,10 @@
 
 **Week 10 · Medium-Hard · ~2.5h**
 
-## Why
+## Why it matters
 "RAG vs fine-tuning?" comes up in every AI-engineer loop, and the strong answer knows what fine-tuning actually
-changes. LoRA is how almost everyone fine-tunes now. Contrastive training is how retrieval models (the embedders
-behind your Chroma index) are made and adapted to a domain: your analytics event names, Indian-language queries.
+changes. LoRA is how almost everyone fine-tunes now. Contrastive training is how retrieval models (the embedders behind
+a vector index) are made and adapted to a domain: product vocabulary, internal jargon, Indian-language queries.
 You'll derive both sets of gradients by hand and check them numerically, so you can explain backprop on a whiteboard.
 
 ## What you implement — `src/finetune.py`
@@ -38,7 +38,7 @@ loss = mean((pred − Y)²) over ALL elements ⇒ G = 2(pred − Y)/pred.size.
 </details>
 
 ## Interview drill
-1. RAG vs fine-tuning vs prompting: decision table, with your compliance-judge project as the example.
+1. RAG vs fine-tuning vs prompting: decision table, with an LLM compliance judge as the example.
 2. Why does LoRA work? What rank would you start with, and what does alpha do?
 3. How do you serve 200 customer-specific LoRA adapters on one GPU?
 4. Your domain embedder improves recall on the training queries but not on new ones. Diagnose.

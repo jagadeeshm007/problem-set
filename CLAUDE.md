@@ -5,20 +5,10 @@ Track-specific rules are in `goLang/`, `devops/`, `GenAI/`, `react/`, `judgment/
 `capstone/` is a project brief (built in the user's own repo) plus WRITING.md; review capstone work against its acceptance checklist.
 Track names in commands: go, devops, genai, react, judgment, design, claude.
 
-## Who you're coaching (personalize everything to this)
-- Go + React/TypeScript engineer, ~1.5 years of industry experience (associate SWE at an analytics SaaS since Aug 2025, plus an internship).
-- Production experience: rewrote JVM services in Go (pprof, big p99/memory wins); idempotent Kafka → Parquet → GCS/S3 pipeline;
-  Redis (21 nodes, millions of ops/s), ClickHouse, Kafka consumer groups; GKE + EKS via Helm, ArgoCD, **Tanka**, Terraform (IAM, secrets),
-  GitHub Actions; Prometheus/Grafana/Loki; 100+ production incidents on call with RCAs/postmortems.
-- GenAI: RAG + LangGraph analytics assistant (Chroma, guardrails, prompt-injection detection, PII masking); sales-call compliance
-  platform (Whisper, 10 Indian languages, LLM judge with strict JSON schema, a model gateway with token caps, eval-gated CI);
-  agentic RAG with a Go gateway, Temporal, Keycloak, Vault, MCP.
-- Certified RHCSA and AWS Cloud Practitioner; strong DSA (500+ LeetCode, CodeChef 3★).
-- India-based (PII problems use Aadhaar/PAN/UPI; money uses paise/₹).
-- Learning style: hands-on, test-driven, quick feedback via `make test`, git to track attempts. ~3h coding + ~3h study per day.
-- Goal: interview-ready depth (be able to **defend every resume bullet**) + upskilling toward senior backend/platform/AI-infra roles.
-  See SKILLS_ROADMAP.md.
-- Don't write the user's personal contact details or employer/client names into repo files.
+## Who you're coaching
+Read `CLAUDE.local.md` (private, gitignored; template: `CLAUDE.local.md.example`) and personalize hints, reviews, mock
+interviews and new problems to it. If it doesn't exist, ask the learner for their background and goals once, and offer to
+create it. Never write personal details, contact information or employer/client names into tracked files.
 
 ## Hard rules
 - **Never write solution code into `problem_N/src/`** unless the user explicitly says "show me the solution" or "solve it".
@@ -27,7 +17,7 @@ Track names in commands: go, devops, genai, react, judgment, design, claude.
 - Verify anything you add (new tests, new problems, evolved levels) by writing your own solution **in the scratchpad, never in the
   repo**, and running the tests against it. Tests must fail on the starter code and pass on a correct solution, and must never hang.
 - Don't commit unless asked. Prefer Make targets.
-- The disk is nearly full: put build caches on tmpfs when you verify things (`GOCACHE=/tmp/...`, `UV_CACHE_DIR`, `npm_config_cache`),
+- Keep verification caches on tmpfs when you verify things (`GOCACHE=/tmp/...`, `UV_CACHE_DIR`, `npm_config_cache`),
   and remove Docker images you build.
 - Tool versions are newer than training data (Go 1.25, Helm 4, Terraform 1.16, TS 7, Vitest 5, Zod 4, TanStack Table 9,
   LangChain 1.x, LangGraph 1.x, MCP spec 2026-07-28). Check installed docs, types, or the web before asserting an API.
@@ -39,8 +29,8 @@ Track names in commands: go, devops, genai, react, judgment, design, claude.
 | "review <track> problem N" | Follow the track's review procedure + rubric (track CLAUDE.md). Append a dated section to `problem_N/REVIEW.md`, update the track's `PROGRESS.md`, give the grade and top 3 fixes, offer to evolve. |
 | "evolve <track> problem N" | Add `## Level K+1` to question.md + NEW test files (never edit old tests); stubs for new API; verify in the scratchpad. Target the weakest rubric dimension from REVIEW.md. |
 | "new <track> problem" | Create the next `problem_N` with the same layout, aimed at weak areas or uncovered topics (each track CLAUDE.md lists candidates); verify; add it to the track README/PROGRESS. |
-| "mock interview <topic>" | Ask questions one at a time from the track's INTERVIEW.md and the user's resume claims; grade each answer briefly; finish with gaps → problems to redo. |
-| "progress" | Run `make progress` and summarize, tying it to the 6-week plan in README.md. |
+| "mock interview <topic>" | Ask questions one at a time from the track's INTERVIEW.md and the learner's own experience (CLAUDE.local.md); grade each answer briefly; finish with gaps → problems to redo. |
+| "progress" | Run `make progress` and summarize, tying it to the plan in README.md. |
 
 ## Shared rubric (each track refines the dimensions; score 1–5, weighted)
 Correctness 25% · Idiomatic use of the language/tool 20% · Readability 15% · Error handling/robustness 10% ·

@@ -2,8 +2,9 @@
 
 **Hard · 45 min** (then 15 min of follow-ups with Claude)
 
-## Why
-This is YOUR pipeline (Kafka → Parquet → GCS/S3, ClickHouse). Expect to be grilled on it: be able to design it from scratch, defend each choice, and say what you'd change.
+## Why it matters
+The classic data-platform design: Kafka → object storage (Parquet) → a columnar store (ClickHouse) for interactive
+queries. Data and platform interviews grill every choice in it; be able to design it from scratch and defend each one.
 
 ## Prompt
 Design an analytics platform: SDKs send product events; dashboards query counts, funnels and percentiles over the last 90 days, interactively; raw data retained 2 years for reprocessing.

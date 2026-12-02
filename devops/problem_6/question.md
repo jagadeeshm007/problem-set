@@ -2,11 +2,11 @@
 
 **DevOps Day 3 · Medium-Hard · ~1h45m** · needs `helm` (you have v4)
 
-## Why this one is for you
-You ship with Helm + ArgoCD daily, but most engineers only *edit* charts. Writing one from an empty
-`templates/` folder makes you confront the hard parts: helper templates, immutable selectors, the
-HPA-vs-replicas conflict, checksum rollouts, `required`, schema validation and test hooks. Interviewers love
-"How do you force pods to restart when a ConfigMap changes?" and "Helm vs Kustomize vs Jsonnet/Tanka?".
+## Why it matters
+Most engineers only *edit* Helm charts. Writing one from an empty `templates/` folder makes you confront the hard parts:
+helper templates, immutable selectors, the HPA-vs-replicas conflict, checksum rollouts, `required`, schema validation
+and test hooks. Interviewers love "How do you force pods to restart when a ConfigMap changes?" and "Helm vs Kustomize
+vs Jsonnet/Tanka?".
 
 ## Task — `src/chart/`
 `Chart.yaml` and `values.yaml` are given; **`values.yaml` is the contract**. Write:

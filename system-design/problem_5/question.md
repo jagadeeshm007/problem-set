@@ -2,8 +2,9 @@
 
 **Hard · 45 min** (then 15 min of follow-ups with Claude)
 
-## Why
-You built a model gateway with token caps and an LLM judge with eval-gated CI. AI-infra roles ask exactly this, with the cost, latency and safety numbers.
+## Why it matters
+Model gateways with token caps, routing and eval-gated rollouts are now standard AI-infra. AI-infra roles ask exactly
+this, with the cost, latency and safety numbers.
 
 ## Prompt
 Design a company-wide LLM gateway: one API for 40 internal teams over several providers + self-hosted models; per-team quotas and budgets, routing/fallback, caching, PII redaction, logging for evals, streaming.

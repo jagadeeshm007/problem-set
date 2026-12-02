@@ -1,0 +1,17 @@
+name: Problem idea
+description: Propose a new problem, drill or design prompt
+labels: [enhancement, new-problem]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [goLang, devops, GenAI, react, judgment, system-design, claude, capstone]
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: The problem, description: "What the learner implements and how tests would check it"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why it matters, description: "Which interview question or production skill it trains"}

@@ -2,10 +2,10 @@
 
 **Week 8 · Medium-Hard · ~3h** · needs Docker (tests start `postgres:17-alpine`) or set `PG_URL=postgres://...`
 
-## Why
-ClickHouse and Redis are on your resume, but in every backend loop the database is Postgres, and the questions are
-always the same: "two requests withdraw at once," "why is this query slow," "paginate a 100M-row table," "the client
-retried the payment." Here you hit each bug against a real database, then fix it.
+## Why it matters
+In nearly every backend loop the database is Postgres, and the questions are always the same: "two requests withdraw
+at once," "why is this query slow," "paginate a 100M-row table," "the client retried the payment." Here you hit each
+bug against a real database, then fix it.
 
 ## What you implement
 | Task | Where | The bug you must prevent |
@@ -58,7 +58,7 @@ so SELECT it.
 4. OFFSET 1,000,000: what does the database actually do? How do you jump to page 500 with keyset pagination (you mostly don't)?
 5. Idempotency keys in a distributed system: where do you store them, for how long, and what do you return for a
    retry that arrives while the first request is still in flight?
-6. Your Kafka→Parquet pipeline was idempotent. Compare that to idempotency at the API layer.
+6. Compare idempotency in a Kafka → Parquet pipeline to idempotency at the API layer.
 
 ## Stretch
 - Run task 2 with `FOR UPDATE` instead, then add a doctor (an INSERT) concurrently. Does it still hold?

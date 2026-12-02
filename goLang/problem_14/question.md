@@ -2,10 +2,9 @@
 
 **Day 7 · Hard · ~2h**
 
-## Why this one is for you
-You run a 21-node Redis fleet at millions of commands per second. Interviewers will ask "what happens on the
-wire?", "why is Redis single-threaded and still fast?", and "what's pipelining?". After you've built a server that
-speaks the real protocol, you can answer from experience.
+## Why it matters
+Redis runs in almost every backend. Interviewers ask "what happens on the wire?", "why is Redis single-threaded and still
+fast?", and "what's pipelining?". After you've built a server that speaks the real protocol, you can answer from experience.
 
 ## Part A — `src/resp.go`: the RESP2 codec
 `ReadValue` / `WriteValue` for all 5 types, including nulls and nested arrays. Rules:

@@ -13,3 +13,5 @@ node_modules/
 coverage/
 # local AI-DLC session state from global Claude hooks (contains transcripts)
 /aidlc/
+# private learner profile
+CLAUDE.local.md

@@ -2,9 +2,9 @@
 
 **DevOps Day 7 · Hard · ~2h**
 
-## Why this one is for you
-IAM is where cloud incidents and security reviews live, and it's the core of the AWS certs beyond Cloud Practitioner
-(which you have). Implementing the evaluation logic yourself is the fastest way to *really* understand explicit deny,
+## Why it matters
+IAM is where cloud incidents and security reviews live, and it's the core of every AWS certification beyond the
+entry level. Implementing the evaluation logic yourself is the fastest way to *really* understand explicit deny,
 `NotAction`, wildcards and condition semantics. Then you write a production least-privilege policy and test it.
 
 ## Part A — `src/iam.go`

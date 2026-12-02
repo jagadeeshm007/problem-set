@@ -2,11 +2,11 @@
 
 **GenAI Day 1 · Medium-Hard · ~2h**
 
-## Why this one is for you
-Both your analytics assistant and your sales-call compliance project claim **PII masking**. Interviewers will ask:
-*"How did you detect it? Regex only? How do you avoid masking order IDs? What about Aadhaar? How do you restore
-the values in the model's answer?"* Regex alone produces false positives, and checksums (Verhoeff for Aadhaar, Luhn
-for cards) are how production systems cut them down. Reversible pseudonymization is how you keep LLM answers useful.
+## Why it matters
+PII masking comes up in every LLM system that touches user data. Interviewers ask: *"How do you detect it? Regex only?
+How do you avoid masking order IDs? What about Aadhaar? How do you restore the values in the model's answer?"* Regex
+alone produces false positives, and checksums (Verhoeff for Aadhaar, Luhn for cards) are how production systems cut
+them down. Reversible pseudonymization is how you keep LLM answers useful.
 
 ## What you implement — `src/pii.py`
 | Type | Rule |

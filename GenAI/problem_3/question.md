@@ -2,10 +2,10 @@
 
 **GenAI Day 2 · Medium · ~1h15m**
 
-## Why
-"How did you choose the chunk size?" is the most common RAG interview question after "what is RAG". In your analytics
-assistant, chunking event-type docs decides whether the retriever can find the right event at all. Implement the four
-strategies people actually use and you'll be able to argue the trade-offs concretely.
+## Why it matters
+"How did you choose the chunk size?" is the most common RAG interview question after "what is RAG". Chunking decides
+whether the retriever can find the right passage at all. Implement the four strategies people actually use and you'll
+be able to argue the trade-offs concretely.
 
 ## What you implement — `src/chunking.py`
 | Function | Strategy | When it shines |

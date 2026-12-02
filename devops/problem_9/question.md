@@ -2,12 +2,12 @@
 
 **DevOps Day 5 · Hard · ~2h**
 
-## Why this one is for you
-Your resume: *"Terraform infrastructure as code covering IAM and secrets management"* on **EKS and GKE**.
-The interview follow-ups: "How do pods get cloud credentials without static keys? Show me the trust policy.
-How do you test Terraform? How do you stop someone passing a bad value?" This module is what platform teams
-actually write. It's built in pure HCL (variables, validation, locals, `for` expressions, `jsonencode`) and tested
-with native **`terraform test`**, so it needs no cloud account and no provider download.
+## Why it matters
+Terraform for IAM and secrets on EKS/GKE is standard platform work. The interview follow-ups: "How do pods get cloud
+credentials without static keys? Show me the trust policy. How do you test Terraform? How do you stop someone passing a
+bad value?" This module is what platform teams actually write. It's built in pure HCL (variables, validation, locals,
+`for` expressions, `jsonencode`) and tested with native **`terraform test`**, so it needs no cloud account and no
+provider download.
 
 ## Task — `src/modules/workload-iam/{variables,main,outputs}.tf`
 

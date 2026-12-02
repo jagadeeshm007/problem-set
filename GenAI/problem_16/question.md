@@ -2,8 +2,8 @@
 
 **Week 10 · Medium-Hard · ~2.5h**
 
-## Why
-You built eval-gated CI for the compliance platform. The interview follow-up is statistical: "how many examples do you
+## Why it matters
+Teams gate prompt and model changes on evals, and the interview follow-up is statistical: "how many examples do you
 need?", "is a 2-point drop real?", "how do you know the LLM judge agrees with humans?" Most teams get this wrong and
 ship regressions (or block good changes) on noise. This problem is the toolkit that makes eval numbers trustworthy.
 

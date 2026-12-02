@@ -2,11 +2,10 @@
 
 **Week 8 · Medium-Hard · ~3h**
 
-## Why
-You've run Keycloak + Vault in the agentic RAG project, and MCP now requires OAuth 2.1 with PKCE. Interviews probe
-whether you know what a resource server must check, and why: "what's wrong with trusting the `alg` header?",
-"why PKCE if we have a client secret?", "how does Google Docs decide who can view a file in a shared folder?".
-Here you implement each piece with the stdlib only.
+## Why it matters
+Identity providers (Keycloak, Auth0), secret stores and MCP's OAuth 2.1 + PKCE all assume you know what a resource
+server must check, and why: "what's wrong with trusting the `alg` header?", "why PKCE if we have a client secret?",
+"how does Google Docs decide who can view a file in a shared folder?". Here you implement each piece with the stdlib only.
 
 ## What you implement
 | File | What |

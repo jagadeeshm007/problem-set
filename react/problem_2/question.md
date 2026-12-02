@@ -2,9 +2,10 @@
 
 **React Day 1 · Easy-Medium · ~45m**
 
-## Why
-Zustand is on your resume. The interview follow-ups are about **re-render discipline** (selectors, stable actions),
-immutability, persistence, and "when *not* to use a global store" (server state belongs in TanStack Query, problem 3).
+## Why it matters
+Zustand is a popular lightweight store. The interview follow-ups are about **re-render discipline** (selectors, stable
+actions), immutability, persistence, and "when *not* to use a global store" (server state belongs in TanStack Query,
+problem 3).
 
 ## Task
 - `src/cartStore.ts`: actions (immutable updates), `persist` middleware (`localStorage` key `cart`), selectors, `formatINR`

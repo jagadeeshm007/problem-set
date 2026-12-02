@@ -2,7 +2,7 @@
 
 **Week 7 · Hard · ~3h**
 
-## Why this one is for you
+## Why it matters
 Kafka is a log. ClickHouse MergeTree parts are sorted immutable files merged in the background. RocksDB (under
 CockroachDB, TiKV, Kafka Streams state stores) is an LSM tree. "How does a database survive a crash?" and "why
 are LSM writes fast but reads need Bloom filters?" are classic senior questions. Building one makes write

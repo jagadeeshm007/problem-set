@@ -3,7 +3,7 @@
 **Day 8 · Medium-Hard · ~1h45m**
 
 ## Story
-Most of your on-call incidents start with "find the logs for this failing request". That only works if
+Most on-call incidents start with "find the logs for this failing request". That only works if
 every log line is **structured JSON** carrying a **request ID** that also comes back to the client. Kubernetes
 needs **separate liveness and readiness probes** for zero-downtime rollouts, and one nil-pointer panic should
 produce a clean 500 instead of a dropped connection. This is the skeleton every Go service you write should start from.

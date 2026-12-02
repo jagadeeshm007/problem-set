@@ -2,10 +2,11 @@
 
 **Week 9 · Hard · ~3h**
 
-## Why
+## Why it matters
 "Why is our self-hosted model slow and expensive?" is an AI-infra interview staple, and the answer is arithmetic
-plus four ideas that vLLM, TensorRT-LLM and SGLang are built on. Your model gateway routes between providers and
-self-hosted models. After this you can say *why* a 70B model needs 2 GPUs at 8k context, and what batching buys.
+plus four ideas that vLLM, TensorRT-LLM and SGLang are built on. Any gateway that routes between hosted APIs and
+self-hosted models depends on these numbers. After this you can say *why* a 70B model needs 2 GPUs at 8k context, and
+what batching buys.
 
 ## What you implement — `src/inference.py`
 1. `kv_cache_bytes`, `max_concurrent_sequences`: the memory budget that caps your batch size

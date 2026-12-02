@@ -20,7 +20,7 @@ Read `../CLAUDE.md` first. Specifics:
    on this repo for real.
 
 ## "mock interview claude"
-Questions from INTERVIEW.md + their resume (RAG/LangGraph, MCP, Temporal, eval-gated CI, LLM gateway). Push on
+Questions from INTERVIEW.md + the learner's own projects (CLAUDE.local.md). Push on
 trade-offs: autonomy vs safety, context management, verification, cost.
 
 ## Candidate new labs

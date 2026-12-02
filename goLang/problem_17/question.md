@@ -2,11 +2,10 @@
 
 **Day 9 · Medium-Hard · ~1h30m**
 
-## Why this one is for you
-Your resume says you cut memory per pod by 84% and p99 latency by 32% with pprof. An interviewer **will**
-push on that: "What did the profile show? What's escape analysis? Why does `fmt.Sprintf` allocate? How
-does GOGC / GOMEMLIMIT interact with container limits?" This problem turns that experience into
-precise, demonstrable knowledge.
+## Why it matters
+"We cut memory per pod by 80% and p99 by 30% with pprof" is a great story only if you can survive the follow-ups:
+"What did the profile show? What's escape analysis? Why does `fmt.Sprintf` allocate? How do GOGC and GOMEMLIMIT
+interact with container limits?" This problem turns performance work into precise, demonstrable knowledge.
 
 ## The task — `src/perf.go`
 Every function is **already correct but slow**. The tests currently fail on **budgets**, not correctness.

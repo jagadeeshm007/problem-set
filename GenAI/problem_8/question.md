@@ -2,10 +2,10 @@
 
 **GenAI Day 4 · Hard · ~2h**
 
-## Why this one is for you
-Your RAG assistant has *"an agent engine with a tool registry"*. Frameworks hide the loop. Interviewers ask
-you to draw it: how schemas are produced, how parallel tool calls are fed back, what happens when a tool errors,
-how you stop infinite loops, and how you bound cost. Build it with no framework and these questions become easy.
+## Why it matters
+Every agent framework hides the same loop. Interviewers ask you to draw it: how tool schemas are produced, how parallel
+tool calls are fed back, what happens when a tool errors, how you stop infinite loops, and how you bound cost. Build it
+once with no framework and these questions become easy.
 
 ## What you implement — `src/agent.py`
 1. `@tool`: JSON Schema from type hints + docstring (`typing.get_type_hints`, `get_origin`/`get_args`, `inspect.signature`).

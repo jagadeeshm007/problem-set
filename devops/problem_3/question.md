@@ -2,10 +2,10 @@
 
 **DevOps Day 2 · Medium-Hard · ~1h45m** · needs Docker running
 
-## Why this one is for you
-Part of the startup-time (9s → 1s) and memory win in your Go rewrite came from what ships in the image.
-Interviewers ask: "Walk me through your Dockerfile. Why multi-stage? Why distroless? What's PID 1?
-How do you make builds fast and reproducible? How do you keep secrets out of layers?"
+## Why it matters
+Image contents drive startup time, memory, attack surface and build speed. Interviewers ask: "Walk me through your
+Dockerfile. Why multi-stage? Why distroless? What's PID 1? How do you make builds fast and reproducible? How do you
+keep secrets out of layers?"
 
 ## Part A — `src/Dockerfile` (+ `src/.dockerignore`)
 Containerize the provided `src/app` (a Go HTTP server). The tests build it with

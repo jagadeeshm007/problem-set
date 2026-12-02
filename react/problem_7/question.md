@@ -2,9 +2,9 @@
 
 **React Day 4 · Medium · ~1h15m**
 
-## Why this one is for you
-Your resume: *"a reusable virtualized rendering library for data grids of 10,000+ rows."* Expect: "How does it work? What's
-overscan for? Variable row heights? Accessibility? Why not just paginate?" Rebuilding the core (range math + absolute
+## Why it matters
+Rendering 10,000+ rows is a classic frontend interview topic. Expect: "How does virtualization work? What's overscan
+for? Variable row heights? Accessibility? Why not just paginate?" Rebuilding the core (range math + absolute
 positioning + a spacer) makes the answers precise. Then compare with TanStack Virtual.
 
 ## Task — `src/virtual.tsx`

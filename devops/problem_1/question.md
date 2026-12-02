@@ -2,10 +2,10 @@
 
 **DevOps Day 1 · Medium · ~1h30m**
 
-## Why this one is for you
-You've handled 100+ incidents. In many of them the fastest tool was `awk` on a box or inside a pod,
-not a dashboard. You have RHCSA; this sharpens the scripting half: **text processing pipelines, exit
-codes, strict mode, traps, retries**. These are exactly what SRE interviews and real 3am pages test.
+## Why it matters
+In many incidents the fastest tool is `awk` on a box or inside a pod, not a dashboard. This problem sharpens the
+scripting half of Linux skills: **text processing pipelines, exit codes, strict mode, traps, retries**. These are
+exactly what SRE interviews and real 3am pages test.
 
 ## What you implement
 - **`src/triage.sh`**: summarize an nginx log: request count, 5xx rate, top IPs, p50/p95 latency, slowest path.

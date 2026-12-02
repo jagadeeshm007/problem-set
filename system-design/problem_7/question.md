@@ -2,8 +2,9 @@
 
 **Hard · 45 min** (then 15 min of follow-ups with Claude)
 
-## Why
-Your RAG/LangGraph assistant, scaled to a product: ingestion pipelines, permissions-aware retrieval, freshness, evals and cost at 10k tenants. AI-engineer loops in 2026 centre on this.
+## Why it matters
+"Chat with your company's documents" as a real product: ingestion pipelines, permissions-aware retrieval, freshness,
+evals and cost at 10k tenants. AI-engineer loops in 2026 centre on this.
 
 ## Prompt
 Design a 'chat with your company's documents' product: connectors (Drive, Confluence, Slack), continuous sync, document-level permissions respected at query time, cited answers, per-tenant analytics.

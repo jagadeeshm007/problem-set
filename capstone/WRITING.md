@@ -3,9 +3,9 @@
 Senior hiring weighs **signal you can check**. A blog post that explains a hard thing clearly beats one more bullet on a
 resume. Aim for **one post every 2 weeks**, 800–1500 words, each tied to something you built here.
 
-## Topics with an angle only you have
-1. *Rewriting JVM services in Go: what pprof actually showed us* (your production work + go 17)
-2. *Idempotent Kafka → Parquet: the file naming trick that makes retries safe* (your pipeline + go 21, design 4)
+## Topics that come straight out of this repo
+1. *Profiling Go with pprof: what the allocations actually showed* (go 17)
+2. *Idempotent Kafka → Parquet: the file naming trick that makes retries safe* (go 21, design 4)
 3. *Building Raft in 300 lines, with a deterministic simulator* (go 23)
 4. *An LSM tree from scratch: why your WAL needs a CRC and a length prefix* (go 22)
 5. *Write skew is real: two doctors, one shift, and SERIALIZABLE* (go 24)

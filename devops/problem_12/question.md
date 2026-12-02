@@ -2,9 +2,9 @@
 
 **DevOps Day 6 · Hard · ~2h**
 
-## Why this one is for you
-VPC/subnet planning on AWS and GCP, "why can't this pod reach that service", and "design a load balancer" all
-need networking fundamentals at your fingertips. This problem uses your strongest tool, Go, to make the theory concrete.
+## Why it matters
+VPC/subnet planning on AWS and GCP, "why can't this pod reach that service", and "design a load balancer" all need
+networking fundamentals at your fingertips. This problem uses Go to make the theory concrete.
 
 ## Part A — `src/cidr.go`
 `Contains`, `Overlaps`, `Subnet` (= Terraform's `cidrsubnet`), `UsableHosts`, `AWSUsableHosts` (AWS reserves 5 IPs and allows /16–/28),

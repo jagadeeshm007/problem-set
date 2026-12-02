@@ -1,4 +1,4 @@
-# React Interview Bank (focused on your stack)
+# React Interview Bank (React 19, TanStack, Zustand)
 
 <details><summary>1. What triggers a re-render? How do you prevent unnecessary ones? → P2, P7</summary>
 

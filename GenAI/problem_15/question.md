@@ -2,11 +2,12 @@
 
 **Week 9 · Hard · ~3h**
 
-## Why
-You run Temporal in the agentic RAG project, and LangGraph checkpoints in the analytics assistant. Interviewers ask
-"what happens if the pod dies halfway through the agent's 12 tool calls?" and "how does Temporal know not to send the
-email twice?" Here you build the mechanism: an append-only history + deterministic replay. Then you put a permission
-gate in front of the tools, because agents with file and shell access are the 2026 security incident.
+## Why it matters
+Agents crash halfway through a dozen tool calls, wait days for a human approval, and call tools with side effects.
+Temporal, LangGraph checkpoints and every serious agent platform solve this with the same mechanism: an append-only
+history plus deterministic replay. Interviewers ask "what happens if the pod dies mid-agent?" and "how does it know not
+to send the email twice?" Here you build that mechanism, then put a permission gate in front of the tools, because
+agents with file and shell access are where 2026's security incidents come from.
 
 ## What you implement — `src/durable.py` (the top part is PROVIDED)
 - `Context.activity`: run or replay a side effect; retries; recorded failures; non-determinism detection

@@ -2,18 +2,18 @@
 
 **GenAI Day 6 · Hard · ~2h**
 
-## Why this one is for you
-Your compliance project describes *"a model gateway enforcing token caps and rate limits"*, and your RAG assistant runs on
-**3 LLM providers**. This is also a top GenAI system-design question: "Design an internal LLM platform for 50 teams."
-Implement the core and you can whiteboard it from real code: order of checks, what consumes budget, failover semantics,
-cache keying, and cost attribution.
+## Why it matters
+Most companies using LLMs end up building a gateway: token caps, rate limits, several providers with fallback, caching,
+cost attribution. It's also a top GenAI system-design question: "Design an internal LLM platform for 50 teams."
+Implement the core and you can whiteboard it from real code: the order of checks, what consumes budget, failover
+semantics, cache keying, and cost attribution.
 
 ## What you implement — `src/gateway.py`
 The pipeline in the `Gateway` docstring: auth → rate limit → semantic cache → budget → routing with fallback → accounting.
 Tests inject a fake clock, fake providers (with scripted failures), and a toy embedder.
 
 ## Concepts
-Token estimation vs actual usage · token-bucket rate limiting (you built one in Go problem 5!) · daily budget windows ·
+Token estimation vs actual usage · token-bucket rate limiting (built in Go problem 5) · daily budget windows ·
 model aliases and preference lists · retryable vs non-retryable errors (429/5xx vs 400) · semantic caching (normalize, embed,
 cosine threshold, **scoped per model**) · cost accounting per key/team · the `Protocol` structural type
 

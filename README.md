@@ -1,5 +1,15 @@
 # Learning in Public: Backend, Platform & AI Engineering
 
+[![Website](https://img.shields.io/badge/website-problem--set-c96442)](https://jagadeeshm007.github.io/problem-set/)
+[![GitHub stars](https://img.shields.io/github/stars/jagadeeshm007/problem-set?style=flat&color=c96442)](https://github.com/jagadeeshm007/problem-set/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+> **90+ free, test-driven problems** in Go, DevOps/SRE, GenAI, React, system design, code review and AI-assisted coding.
+> Fork it, run `make test`, level up. Browse it at **[jagadeeshm007.github.io/problem-set](https://jagadeeshm007.github.io/problem-set/)**.
+>
+> ⭐ If it helps you, **star the repo** so other learners can find it.
+
 This is my working notebook for growing from a mid-level engineer into a senior backend / platform / AI-infrastructure
 engineer. It's a repo of problems I solve test-first, not a course I'm watching: about 90 problems across seven
 tracks, each with starter code, a spec, and tests that run in one command. Every attempt, review and redo is in the git
@@ -84,10 +94,21 @@ more than coverage.
 
 Progress is tracked in each track's `PROGRESS.md`. `make progress` shows the live test status.
 
-## Feedback welcome
+## Contributing
 
-If you spot a wrong test, a better approach, or an explanation that doesn't hold up, open an issue. Being corrected in
-public is part of the point.
+Spot a wrong test, a better approach, or an explanation that doesn't hold up? Being corrected in public is part of
+the point. Issues and pull requests are very welcome: fix a test, sharpen a spec, add a problem, or share how you used it in
+[Discussions](https://github.com/jagadeeshm007/problem-set/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+The one rule: **problems, never solutions**.
+
+## Credits
+
+Built on the shoulders of great free resources: *Designing Data-Intensive Applications*, the
+[Raft paper](https://raft.github.io/), the [Google SRE books](https://sre.google/books/), the
+[Model Context Protocol](https://modelcontextprotocol.io/) spec, Karpathy's *Zero to Hero*, Chip Huyen's *AI Engineering*,
+the Go, Kubernetes and Anthropic documentation, and every open-source project the problems exercise (pgx, grpc-go, Helm,
+Tanka, Terraform, LangGraph, TanStack and more). Problems and tests were written with the help of Claude Code as a
+collaborator and verified against reference solutions.
 
 ## License
 
