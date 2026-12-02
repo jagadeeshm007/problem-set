@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+const { lastReviewed } = Astro.locals.starlightRoute.entry.data;
+---
+{lastReviewed && <p class="ps-meta">Facts last reviewed against sources: {lastReviewed}</p>}
+<Default><slot /></Default>
+<p class="ps-meta">
+	Free and open source (MIT). If this helps you, <a href="https://github.com/jagadeeshm007/problem-set">star the repo</a>
+	· <a href="https://github.com/jagadeeshm007/problem-set/blob/main/CONTRIBUTING.md">contribute</a>.
+	Independent project, not affiliated with any company mentioned.
+</p>

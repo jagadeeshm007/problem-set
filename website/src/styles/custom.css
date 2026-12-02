@@ -1,0 +1,56 @@
+/* Warm, minimal palette: cream paper, ink text, one terracotta accent. */
+:root {
+	--sl-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--sl-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+	--ps-serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, serif;
+	--sl-content-width: 48rem;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f5e6df;
+	--sl-color-accent: #c96442;
+	--sl-color-accent-high: #8a3a1f;
+	--sl-color-white: #1f1e1d;
+	--sl-color-gray-1: #2b2a27;
+	--sl-color-gray-2: #3d3c38;
+	--sl-color-gray-3: #5e5d59;
+	--sl-color-gray-4: #87867f;
+	--sl-color-gray-5: #d9d6cb;
+	--sl-color-gray-6: #ede9de;
+	--sl-color-gray-7: #f5f3ec;
+	--sl-color-black: #faf9f5;
+	--sl-color-bg-nav: #faf9f5;
+	--sl-color-bg-sidebar: #f5f3ec;
+	--sl-color-hairline: #e8e6dc;
+	--sl-color-hairline-light: #efece3;
+}
+:root {
+	--sl-color-accent-low: #3a2a23;
+	--sl-color-accent: #d97757;
+	--sl-color-accent-high: #f3c3ae;
+	--sl-color-white: #f0eee6;
+	--sl-color-gray-1: #e6e3d9;
+	--sl-color-gray-2: #cfccc0;
+	--sl-color-gray-3: #b8b5a9;
+	--sl-color-gray-4: #8f8c82;
+	--sl-color-gray-5: #4a4844;
+	--sl-color-gray-6: #2f2e2b;
+	--sl-color-gray-7: #262624;
+	--sl-color-black: #1f1e1d;
+	--sl-color-bg-nav: #1f1e1d;
+	--sl-color-bg-sidebar: #232220;
+	--sl-color-hairline: #3a3936;
+}
+.sl-markdown-content :is(h1, h2, h3), h1#_top, .hero h1, .site-title {
+	font-family: var(--ps-serif);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+h1#_top { font-size: clamp(2rem, 4vw, 2.6rem); }
+.sl-markdown-content { line-height: 1.75; }
+.sl-markdown-content table { font-size: 0.92em; }
+.sl-markdown-content blockquote { border-inline-start-color: var(--sl-color-accent); }
+.card, .sl-link-card { border-radius: 14px !important; }
+.hero { padding-block: 3rem 1rem; }
+.hero .tagline { color: var(--sl-color-gray-3); max-width: 46ch; }
+.ps-meta { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); margin-top: 2rem; }
+.site-title { color: var(--sl-color-white); }

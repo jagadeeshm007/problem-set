@@ -1,0 +1,21 @@
+{
+  "name": "problem-set-website",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "sync": "node scripts/sync-problems.mjs",
+    "predev": "node scripts/sync-problems.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync-problems.mjs",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14",
+    "sharp": "0.35.6"
+  },
+  "private": true
+}

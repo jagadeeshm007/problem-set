@@ -6,7 +6,8 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **90+ free, test-driven problems** in Go, DevOps/SRE, GenAI, React, system design, code review and AI-assisted coding.
-> Fork it, run `make test`, level up. Browse it at **[jagadeeshm007.github.io/problem-set](https://jagadeeshm007.github.io/problem-set/)**.
+> Fork it, run `make test`, level up. Read the **[handbook and all problems online](https://jagadeeshm007.github.io/problem-set/)**: SDLC, architecture,
+> distributed systems, on-call, AI-assisted development, and innovation stories.
 >
 > ⭐ If it helps you, **star the repo** so other learners can find it.
 

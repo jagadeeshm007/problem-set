@@ -19,12 +19,12 @@ DIR = $(strip \
 
 TRACK_TARGETS := test test-all bench cover fuzz profile lint vet run live reset attempt save watch typecheck frameworks
 .DEFAULT_GOAL := help
-.PHONY: help progress setup doctor $(TRACK_TARGETS)
+.PHONY: help progress setup doctor docs docs-dev $(TRACK_TARGETS)
 
 help:
 	@sed -n '2,9p' Makefile | sed 's/^# //'
 	@echo ""
-	@echo "  Root-only targets: progress, setup, doctor"
+	@echo "  Root-only targets: progress, setup, doctor, docs, docs-dev"
 	@echo "  Track targets (need T=...): $(TRACK_TARGETS)"
 
 $(TRACK_TARGETS):
@@ -33,6 +33,12 @@ $(TRACK_TARGETS):
 
 progress: ## all tracks
 	@./scripts/progress.sh all
+
+docs: ## build the website (handbook + problems) into website/dist
+	cd website && npm ci --no-fund --no-audit && npm run build
+
+docs-dev: ## live-reloading local website at http://localhost:4321/problem-set/
+	cd website && npm run dev
 
 setup: ## install dependencies for every track (Go modules, Python venv, npm packages)
 	cd goLang && go mod download

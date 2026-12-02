@@ -15,3 +15,8 @@ coverage/
 /aidlc/
 # private learner profile
 CLAUDE.local.md
+# docs site
+website/node_modules/
+website/dist/
+website/.astro/
+website/src/content/docs/problems/
