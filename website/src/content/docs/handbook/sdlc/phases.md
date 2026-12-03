@@ -14,10 +14,10 @@ valuable input there is.
 
 ## The phases
 
-```text
-  discover ─▶ define ─▶ design ─▶ build ─▶ test ─▶ release ─▶ operate ─▶ learn
-      ▲                                                                   │
-      └────────────────────────── feedback ───────────────────────────────┘
+```mermaid
+flowchart LR
+  D[Discover] --> F[Define] --> G[Design] --> B[Build] --> T[Test] --> R[Release] --> O[Operate] --> L[Learn]
+  L -. feedback .-> D
 ```
 
 | Phase | Question it answers | Typical outputs |

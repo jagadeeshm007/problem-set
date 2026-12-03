@@ -22,10 +22,19 @@ and any client can use any server. Servers offer **tools** (actions), **resource
 JSON-RPC. At launch Anthropic released the specification and SDKs, local MCP server support in Claude Desktop, and an
 open-source repository of pre-built servers including Google Drive, Slack, GitHub, Git, Postgres and Puppeteer.
 
-```text
-AI app (MCP client) ──JSON-RPC──▶ MCP server: GitHub   tools: create_issue, search_code …
-                    ──JSON-RPC──▶ MCP server: Postgres resources: schema, query results
-N clients + M servers instead of N × M integrations
+```mermaid
+flowchart LR
+  subgraph Clients["AI applications (MCP clients)"]
+    A1[Chat app]
+    A2[IDE / coding agent]
+  end
+  subgraph Servers["MCP servers"]
+    G["GitHub<br/>tools: create_issue, search_code"]
+    PG["Postgres<br/>resources: schema, query results"]
+    FS["Files / Drive"]
+  end
+  A1 -- JSON-RPC --> G & PG & FS
+  A2 -- JSON-RPC --> G & PG & FS
 ```
 
 ## How it evolved

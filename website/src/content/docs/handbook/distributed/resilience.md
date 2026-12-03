@@ -25,6 +25,16 @@ damage, and shed load before collapsing.
 | **Graceful degradation / fallbacks** | Losing the whole feature when one part fails | Serve cached or partial results; hide non-critical widgets |
 | **Request coalescing / hedging** | Duplicate work; tail latency | Collapse identical concurrent requests; send a backup request after the p95 |
 
+## Circuit breaker states
+```mermaid
+stateDiagram-v2
+  [*] --> Closed
+  Closed --> Open: failures exceed threshold
+  Open --> HalfOpen: cool-down elapses
+  HalfOpen --> Closed: probe requests succeed
+  HalfOpen --> Open: a probe fails
+```
+
 ## Retry amplification, by example
 A request passes through 3 layers, each retrying 3 times on failure. When the bottom dependency fails, one user request
 becomes up to 3 × 3 × 3 = **27** calls to it, exactly when it's least able to cope. Retry at **one** layer (usually the

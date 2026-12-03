@@ -25,10 +25,16 @@ own **offset** (position) instead of the broker tracking per-message acknowledge
 retention period, many independent consumer groups can read the same data at their own pace, and a consumer can rewind to
 replay history. Sequential disk I/O, batching and zero-copy transfer make it fast.
 
-```text
-topic "page-views", partition 0:  [0][1][2][3][4][5][6] … ← producers append
-                                       ▲        ▲
-                         consumer group A    consumer group B   (each keeps its own offset)
+```mermaid
+flowchart LR
+  P1[Producer] -->|append| L
+  P2[Producer] -->|append| L
+  subgraph L["topic page-views · partition 0"]
+    direction LR
+    m0[0] --- m1[1] --- m2[2] --- m3[3] --- m4[4] --- m5[5] --- m6[6]
+  end
+  L -->|"offset 2"| A[Consumer group A]
+  L -->|"offset 5"| B[Consumer group B]
 ```
 
 By the time of the paper Kafka had been in production at LinkedIn for more than six months, processing hundreds of

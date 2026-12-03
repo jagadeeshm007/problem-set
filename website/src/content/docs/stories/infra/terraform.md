@@ -23,9 +23,14 @@ tool work out how to get there. The announcement highlighted three things:
 - **A resource graph:** dependencies are inferred, so independent resources are created in parallel.
 - **Many providers in one config:** the announcement's examples combined AWS, CloudFlare and Heroku.
 
-```text
-*.tf (desired) + state (what Terraform created) + real infrastructure
-      └────────────── terraform plan: diff ──────────────┘ ─▶ terraform apply
+```mermaid
+flowchart LR
+  C["*.tf (desired state)"] --> P{{terraform plan}}
+  S[(State file)] --> P
+  R[Real infrastructure] --> P
+  P -- "diff: + create, ~ change, − destroy" --> A{{terraform apply}}
+  A --> R
+  A --> S
 ```
 
 It was HashiCorp's fifth tool, after Vagrant, Packer, Serf and Consul.

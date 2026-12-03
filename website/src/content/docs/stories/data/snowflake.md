@@ -22,10 +22,14 @@ Use the cloud's cheap, durable **object storage** as the single home for data, a
 demand, all querying the same data. A separate cloud-services layer handles metadata, optimisation, transactions and
 security.
 
-```text
-          ┌──────── cloud services: metadata, optimiser, transactions, security ────────┐
- BI team ─▶ warehouse A (XS)    ETL ─▶ warehouse B (XL)    data science ─▶ warehouse C (M)
-          └──────────────────── shared data in object storage (columnar, compressed) ─────┘
+```mermaid
+flowchart TB
+  CS["Cloud services: metadata, optimiser, transactions, security"]
+  BI[BI team] --> WA["Warehouse A (XS)"]
+  ETL[ETL jobs] --> WB["Warehouse B (XL)"]
+  DS[Data science] --> WC["Warehouse C (M)"]
+  CS --- WA & WB & WC
+  WA & WB & WC --> ST[("Shared data in object storage<br/>columnar, compressed")]
 ```
 
 ## Trade-offs

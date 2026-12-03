@@ -30,9 +30,13 @@ web indexing, Google Earth and Google Finance.
 - Reads merge the memtable and SSTables; per-SSTable **Bloom filters** skip files that can't contain the key.
 - A lock service (Chubby) ensures one master and tracks live tablet servers.
 
-```text
-write ─▶ commit log + memtable ─(flush)▶ SSTable₁ SSTable₂ … ─(compaction)▶ fewer, bigger SSTables
-read  ─▶ memtable ∪ SSTables (newest first, Bloom filters skip most files)
+```mermaid
+flowchart LR
+  W[Write] --> CL[Commit log] & MT[Memtable]
+  MT -- flush --> S1[SSTable 1] & S2[SSTable 2]
+  S1 & S2 -- compaction --> S3[Bigger SSTable]
+  RD[Read] --> MT
+  RD -. "Bloom filters skip most files" .-> S1 & S2 & S3
 ```
 
 ## Trade-offs they accepted

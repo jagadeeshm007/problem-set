@@ -32,6 +32,17 @@ similar set:
 - **Scribe / planning:** keeps the timeline, tracks follow-ups and handoffs.
 In a small incident one person may hold several roles; the point is that someone is explicitly coordinating.
 
+## The response loop at a glance
+```mermaid
+flowchart LR
+  D[Declare + set severity] --> S[Stabilise / mitigate]
+  S --> C[Communicate on a cadence]
+  C --> X[Diagnose]
+  X --> R[Resolve + monitor]
+  R --> P[Postmortem]
+  C -. "next update" .-> C
+```
+
 ## The response loop
 1. **Declare** the incident, set severity, open a channel and a timeline document.
 2. **Stabilise:** stop the bleeding with the safest reversible action (rollback, flag off, failover, shed load).

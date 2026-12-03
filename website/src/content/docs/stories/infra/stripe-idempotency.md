@@ -22,9 +22,17 @@ as a header. The server records the key with the result of the first execution. 
 returns the **stored result** instead of executing the operation again. Clients can then retry freely; Stripe pairs this with
 **exponential backoff and jitter**, so retries from many clients don't hit a recovering server all at once.
 
-```text
-POST /v1/charges  Idempotency-Key: 8e03…  ─▶ first time: execute, store (key → result)
-POST /v1/charges  Idempotency-Key: 8e03…  ─▶ retry: return stored result, charge happens once
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as API server
+  participant DB as Store
+  C->>S: POST /v1/charges, Idempotency-Key 8e03…
+  S->>DB: key unseen → execute charge, store (key → result)
+  S--xC: response lost (network)
+  C->>S: retry, same Idempotency-Key 8e03…
+  S->>DB: key seen → load stored result
+  S-->>C: same result, charged once
 ```
 
 ## Doing it right

@@ -22,10 +22,10 @@ doesn't scale either.
 Package expertise as a **skill**: a folder containing a `SKILL.md` file (with `name` and `description` in YAML frontmatter
 and instructions in the body), plus optional scripts and reference files. Skills use **progressive disclosure**:
 
-```text
-level 1: name + description of every installed skill   → always in context (a few tokens each)
-level 2: the SKILL.md body                              → loaded when the task matches the description
-level 3: linked files and scripts                       → read or executed only when the instructions need them
+```mermaid
+flowchart TB
+  L1["Level 1: name + description of every skill<br/>(always in context, a few tokens each)"] -- "task matches the description" --> L2["Level 2: SKILL.md body"]
+  L2 -- "instructions need them" --> L3["Level 3: linked files and scripts"]
 ```
 
 So an agent can have many skills installed while paying context only for the ones it uses. Skills are portable across

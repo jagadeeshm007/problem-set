@@ -32,9 +32,13 @@ carried into an open-source successor, Kubernetes, which Google released in 2014
 - A **declarative API** with **controllers** that continuously reconcile actual state toward desired state.
 - One IP address per pod, avoiding port-allocation headaches from Borg.
 
-```text
-desired state (YAML) ─▶ API server (etcd) ─▶ controllers: observe → diff → act → repeat
-                                              scheduler: place pods on nodes
+```mermaid
+flowchart LR
+  Y[Desired state, YAML] --> API[API server] <--> E[(etcd)]
+  API --> CT[Controllers:<br/>observe → diff → act]
+  API --> SC[Scheduler:<br/>place pods on nodes]
+  CT -- reconcile --> API
+  SC --> N[Nodes / kubelets]
 ```
 
 ## Trade-offs

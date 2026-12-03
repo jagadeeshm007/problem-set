@@ -26,12 +26,16 @@ The core is a simple data model: a **content-addressed object store**. Files are
 snapshots are *commits*, each named by the hash of its content. A branch is just a pointer to a commit, so branching and
 merging are cheap, and every clone is a complete repository with full history.
 
-```text
-commit c3 ─parent─▶ commit c2 ─parent─▶ commit c1
-   │ tree                │ tree
-   ▼                     ▼
- blobs (file contents, addressed by hash: identical content stored once)
- main ──▶ c3          feature ──▶ c5 (another chain sharing c2)
+```mermaid
+gitGraph
+  commit id: "c1"
+  commit id: "c2"
+  branch feature
+  commit id: "c4"
+  commit id: "c5"
+  checkout main
+  commit id: "c3"
+  merge feature id: "merge"
 ```
 
 ## Trade-offs

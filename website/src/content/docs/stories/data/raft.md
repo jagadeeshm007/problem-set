@@ -24,10 +24,14 @@ strong leader handles all client requests). The paper includes a user study show
 than Paxos**, while Raft is equivalent to Paxos in fault tolerance and performance.
 
 ## How it works (simplified)
-```text
-followers ──(election timeout, no heartbeat)──▶ candidate: term+1, request votes
-candidate ──(majority of votes)──▶ leader: append client commands to its log, replicate to followers
-entry committed once stored on a majority  ──▶  applied to every node's state machine in the same order
+```mermaid
+stateDiagram-v2
+  [*] --> Follower
+  Follower --> Candidate: election timeout, no heartbeat
+  Candidate --> Candidate: split vote, new term
+  Candidate --> Leader: votes from a majority
+  Candidate --> Follower: sees a higher term or a leader
+  Leader --> Follower: sees a higher term
 ```
 - **Terms** act as logical clocks; any node seeing a higher term steps down.
 - A voter only votes for a candidate whose log is **at least as up to date** as its own, so a leader always holds every committed entry.

@@ -28,11 +28,13 @@ At very large scale, the biggest risk is a single failure (a bad deploy, a poiso
 copy of the stack (services, data stores, queues) serving a subset of customers. A thin **routing layer** maps each
 customer or request to its cell.
 
-```text
-               ┌─ cell 1: full stack, customers A–F
-router ────────┼─ cell 2: full stack, customers G–M
-(by tenant)    └─ cell 3: full stack, customers N–Z
-a failure or bad deploy in cell 2 affects only G–M
+```mermaid
+flowchart LR
+  R{{"Router (by tenant)"}} --> C1["Cell 1: full stack<br/>customers A–F"]
+  R --> C2["Cell 2: full stack<br/>customers G–M"]
+  R --> C3["Cell 3: full stack<br/>customers N–Z"]
+  C2:::bad
+  classDef bad stroke:#c96442,stroke-width:3px
 ```
 
 AWS describes this as applying the fault-isolation concepts it uses for Availability Zones to a workload's own

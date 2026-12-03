@@ -17,12 +17,14 @@ so you can build it yourself. Each stage links to the handbook page that explain
 **Non-goals (v1):** fine-tuning, prompt-management UI, multi-region active-active.
 
 ## 2. Design ([design and decisions](/problem-set/handbook/project/design-and-decisions/))
-```text
-clients ──HTTP/SSE──▶ gateway (Go) ──▶ providers (hosted APIs, self-hosted models)
-                         │ auth · budgets · rate limits · routing · fallback · cache · PII redaction
-                         ├──▶ Redis     (counters, cache)
-                         ├──▶ Postgres  (keys, teams, usage ledger)
-                         └──▶ OpenTelemetry → metrics, logs, traces
+```mermaid
+flowchart LR
+  C[Client services] -- "HTTP / SSE" --> G["Gateway (Go)<br/>auth · budgets · rate limits<br/>routing · fallback · cache · PII redaction"]
+  G --> P1[Hosted LLM APIs]
+  G --> P2[Self-hosted models]
+  G --> R[(Redis<br/>counters, cache)]
+  G --> PG[(Postgres<br/>keys, teams, usage ledger)]
+  G -. OpenTelemetry .-> OBS[Metrics · logs · traces]
 ```
 **ADRs written:**
 1. *OpenAI-compatible API surface* — clients migrate by changing a base URL. Consequence: we follow another company's schema.

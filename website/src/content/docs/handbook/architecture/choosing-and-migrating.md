@@ -35,9 +35,11 @@ Named after a vine that grows around a tree until it replaces it. Martin Fowler'
 system around the edges of the old one, routing more and more behaviour to the new parts, until the old system can be
 switched off. It relies on finding **seams**, places where behaviour can be intercepted and redirected.
 
-```text
-clients ─▶ facade / router ─┬─▶ new service (feature A, then B…)
-                            └─▶ legacy system (everything else, shrinking)
+```mermaid
+flowchart LR
+  C[Clients] --> F{{"Facade / router"}}
+  F -- "feature A, then B…" --> N[New service]
+  F -- "everything else (shrinking)" --> L[Legacy system]
 ```
 
 Steps: put a routing facade in front → move one capability at a time (with dual running or shadow traffic to compare

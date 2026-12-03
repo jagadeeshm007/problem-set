@@ -23,8 +23,13 @@ Make containers **easy and portable**. Package an application with everything it
 simple, reproducible recipe (the **Dockerfile**), stored in layers so shared parts are reused, and pushed to and pulled from a
 **registry**. Any machine with Docker can run the same image the same way.
 
-```text
-Dockerfile ─(docker build)▶ image (layers) ─(docker push)▶ registry ─(docker pull/run)▶ container anywhere
+```mermaid
+flowchart LR
+  D[Dockerfile] -- docker build --> I["Image (layers)"]
+  I -- docker push --> R[(Registry)]
+  R -- docker pull / run --> C1[Container on a laptop]
+  R -- docker pull / run --> C2[Container in CI]
+  R -- docker pull / run --> C3[Container in production]
 ```
 
 Early versions used LXC underneath; in 2014 Docker introduced its own Go library (libcontainer) to talk to the kernel directly.

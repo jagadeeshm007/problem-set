@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import mermaid from 'astro-mermaid';
 
 const SITE = 'https://jagadeeshm007.github.io';
 const BASE = '/problem-set';
@@ -15,6 +16,9 @@ export default defineConfig({
 	base: BASE,
 	trailingSlash: 'always',
 	integrations: [
+		// Must come before starlight so ```mermaid blocks aren't turned into code blocks. Renders client-side,
+		// switching light/dark with the site theme.
+		mermaid({ autoTheme: true, enableLog: false }),
 		starlight({
 			title: 'Problem Set',
 			description:

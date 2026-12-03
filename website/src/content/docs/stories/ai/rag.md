@@ -21,8 +21,12 @@ index of Wikipedia, searched by a learned retriever). For each question, retriev
 on them. The paper compares two variants, RAG-Sequence (same passages for the whole answer) and RAG-Token (can draw on
 different passages per token), and reports state-of-the-art results on three open-domain question-answering tasks.
 
-```text
-question ─▶ embed ─▶ nearest passages in the index ─▶ generator(question + passages) ─▶ answer (+ sources)
+```mermaid
+flowchart LR
+  Q[Question] --> E[Embed] --> I[(Vector index)]
+  I -- top-k passages --> G[Generator]
+  Q --> G
+  G --> A[Answer + sources]
 ```
 
 Updating knowledge means **updating the index**, not retraining the model.

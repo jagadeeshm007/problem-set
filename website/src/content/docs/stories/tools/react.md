@@ -23,8 +23,11 @@ of their inputs that return a lightweight description of the UI. When state chan
 reported re-rendering taking **around 1 ms for TodoMVC**, and described Instagram's web app as a single-page app built
 entirely with React.
 
-```text
-state ─▶ render(state) → UI description ─▶ diff with previous description ─▶ minimal DOM updates
+```mermaid
+flowchart LR
+  S[State changes] --> R["render(state)"] --> V[New UI description]
+  V --> DF{{Diff with previous}}
+  DF --> DOM[Minimal DOM updates]
 ```
 
 Components compose and keep their own markup, logic and (with JSX) structure together, instead of splitting them across

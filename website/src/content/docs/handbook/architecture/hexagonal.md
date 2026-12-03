@@ -19,10 +19,27 @@ without either a UI or a database." The application exposes **ports** (interface
 - **Driving (primary) adapters** call the application: HTTP handlers, CLI, tests, message consumers.
 - **Driven (secondary) adapters** are called by it: database repositories, payment gateways, email senders.
 
-```text
- HTTP handler ─┐                          ┌─▶ Postgres adapter
- gRPC server  ─┼─▶ [ ports │ domain logic │ ports ] ─┼─▶ Kafka publisher
- tests        ─┘                          └─▶ fake payment gateway (in tests)
+```mermaid
+flowchart LR
+  subgraph Driving adapters
+    H[HTTP handler]
+    GR[gRPC server]
+    TS[Tests]
+  end
+  subgraph Core["Application core"]
+    P1([Inbound ports]) --> D[Domain logic] --> P2([Outbound ports])
+  end
+  subgraph Driven adapters
+    PG[(Postgres adapter)]
+    K[Kafka publisher]
+    FK[Fake payment gateway]
+  end
+  H --> P1
+  GR --> P1
+  TS --> P1
+  P2 --> PG
+  P2 --> K
+  P2 --> FK
 ```
 
 **Clean architecture** (Robert C. Martin) and **onion architecture** express the same rule: **dependencies point inward**.

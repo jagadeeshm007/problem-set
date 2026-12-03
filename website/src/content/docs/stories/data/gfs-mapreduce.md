@@ -29,9 +29,11 @@ partitioning the input, scheduling tasks near the data, handling machine failure
 intermediate data between machines. By 2004, the paper says, **upwards of one thousand MapReduce jobs ran on Google's
 clusters every day**, processing many terabytes on thousands of machines.
 
-```text
-input splits ─▶ map(k, v) → [(k2, v2)…] ─▶ shuffle: group by k2 ─▶ reduce(k2, [v2…]) → output
-   (on the machines holding the data)       (network)                (parallel per key range)
+```mermaid
+flowchart LR
+  I[Input splits<br/>on data machines] --> M1[map] & M2[map] & M3[map]
+  M1 & M2 & M3 -- "shuffle: group by key" --> R1[reduce] & R2[reduce]
+  R1 & R2 --> O[Output files]
 ```
 
 ## Trade-offs they accepted

@@ -24,9 +24,25 @@ that can live anywhere in GPU memory, track them with a per-sequence **block tab
 last one fills. Waste is limited to part of one block per sequence, and blocks can be **shared** between sequences (for
 example a common system prompt, or parallel samples) with copy-on-write.
 
-```text
-sequence A: logical blocks [0][1][2]  → physical blocks 7, 2, 9
-sequence B: logical blocks [0][1]     → physical blocks 7, 4      (block 7 shared: same prompt prefix)
+```mermaid
+flowchart LR
+  subgraph A["Sequence A: logical blocks"]
+    a0[0] --- a1[1] --- a2[2]
+  end
+  subgraph B["Sequence B: logical blocks"]
+    b0[0] --- b1[1]
+  end
+  subgraph G["GPU memory: physical blocks"]
+    p7[7]
+    p2[2]
+    p9[9]
+    p4[4]
+  end
+  a0 --> p7
+  a1 --> p2
+  a2 --> p9
+  b0 -- "shared prefix" --> p7
+  b1 --> p4
 ```
 
 The paper reports near-zero KV-cache waste and **2–4× higher throughput** than FasterTransformer and Orca at the same

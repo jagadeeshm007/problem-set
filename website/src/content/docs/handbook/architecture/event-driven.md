@@ -34,14 +34,41 @@ A **saga** is a sequence of local transactions, each with a **compensating actio
 (reserve stock → charge card → create shipment; if shipping fails, refund and release stock). There's no global rollback;
 you design the undo path explicitly, and steps must be **idempotent** because messages can be delivered more than once.
 
+### A checkout saga with compensation
+```mermaid
+sequenceDiagram
+  participant O as Order service
+  participant I as Inventory
+  participant P as Payments
+  participant S as Shipping
+  O->>I: reserve stock
+  I-->>O: reserved
+  O->>P: charge card
+  P-->>O: charged
+  O->>S: create shipment
+  S-->>O: failed
+  O->>P: refund (compensate)
+  O->>I: release stock (compensate)
+```
+
 ## The transactional outbox
 Problem: you need to update your database **and** publish an event; doing both separately can lose one. Solution: in the
 **same database transaction**, write the change and a row in an `outbox` table; a separate relay publishes outbox rows to the
 broker (or change data capture reads the database log). At-least-once publishing plus idempotent consumers gives reliable
 effects.
 
-```text
-BEGIN; UPDATE orders …; INSERT INTO outbox(event) …; COMMIT;   relay ─▶ broker ─▶ consumers (dedupe by event id)
+```mermaid
+sequenceDiagram
+  participant S as Order service
+  participant DB as Database
+  participant RL as Outbox relay
+  participant B as Broker
+  participant C as Consumers
+  S->>DB: one transaction: UPDATE orders + INSERT outbox row
+  RL->>DB: poll new outbox rows
+  RL->>B: publish OrderPlaced (at least once)
+  B->>C: deliver
+  C->>C: dedupe by event id, then apply
 ```
 
 ## CQRS
