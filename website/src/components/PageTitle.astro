@@ -1,0 +1,8 @@
+---
+// Page title + share bar on every content page (the splash home page adds the bar itself).
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import ShareBar from './ShareBar.astro';
+const isSplash = Astro.locals.starlightRoute.entry.data.template === 'splash';
+---
+<Default />
+{!isSplash && <ShareBar />}

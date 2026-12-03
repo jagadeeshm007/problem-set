@@ -64,12 +64,9 @@ export default defineConfig({
 			editLink: { baseUrl: `${REPO}/edit/main/website/` },
 			lastUpdated: true,
 			customCss: ['./src/styles/custom.css'],
-			components: { Footer: './src/components/Footer.astro' },
+			components: { Footer: './src/components/Footer.astro', PageTitle: './src/components/PageTitle.astro' },
+			routeMiddleware: './src/routeData.ts',
 			head: [
-				{ tag: 'meta', attrs: { property: 'og:image', content: `${SITE}${BASE}/og.png` } },
-				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
-				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}${BASE}/og.png` } },
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#faf9f5', media: '(prefers-color-scheme: light)' } },
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#1f1e1d', media: '(prefers-color-scheme: dark)' } },
 				{
