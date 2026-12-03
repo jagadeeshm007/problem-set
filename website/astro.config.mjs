@@ -18,7 +18,42 @@ export default defineConfig({
 	integrations: [
 		// Must come before starlight so ```mermaid blocks aren't turned into code blocks. Renders client-side,
 		// switching light/dark with the site theme.
-		mermaid({ autoTheme: true, enableLog: false }),
+		mermaid({
+			// 'base' is the only Mermaid theme that takes custom colours. These are the site's light palette;
+			// dark mode is restyled in custom.css from the same Starlight colour variables (no re-render needed).
+			theme: 'base',
+			autoTheme: false,
+			enableLog: false,
+			mermaidConfig: {
+				themeVariables: {
+					fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+					fontSize: '15px',
+					background: '#faf9f5',
+					primaryColor: '#f5e6df',
+					primaryBorderColor: '#c96442',
+					primaryTextColor: '#1f1e1d',
+					secondaryColor: '#ede9de',
+					tertiaryColor: '#f5f3ec',
+					lineColor: '#87867f',
+					textColor: '#1f1e1d',
+					clusterBkg: '#f5f3ec',
+					clusterBorder: '#d9d6cb',
+					edgeLabelBackground: '#faf9f5',
+					noteBkgColor: '#f5f3ec',
+					noteBorderColor: '#d9d6cb',
+					noteTextColor: '#1f1e1d',
+					actorBkg: '#f5e6df',
+					actorBorder: '#c96442',
+					actorTextColor: '#1f1e1d',
+					signalColor: '#5e5d59',
+					signalTextColor: '#1f1e1d',
+					git0: '#c96442',
+					git1: '#5e5d59',
+					gitBranchLabel0: '#ffffff',
+					gitBranchLabel1: '#ffffff',
+				},
+			},
+		}),
 		starlight({
 			title: 'Problem Set',
 			description:

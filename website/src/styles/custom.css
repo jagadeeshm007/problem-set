@@ -54,12 +54,44 @@ h1#_top { font-size: clamp(2rem, 4vw, 2.6rem); }
 .hero .tagline { color: var(--sl-color-gray-3); max-width: 46ch; }
 .ps-meta { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); margin-top: 2rem; }
 .site-title { color: var(--sl-color-white); }
-/* Mermaid diagrams: centred on a soft card, scroll instead of overflowing on phones. */
-.sl-markdown-content pre.mermaid {
-	background: var(--sl-color-gray-7);
+/* Mermaid diagrams: a soft card in the site palette. Selectors include [data-processed] and !important because
+   astro-mermaid injects its own (later) styles and Mermaid embeds per-diagram styles inside each SVG. */
+.sl-markdown-content pre.mermaid,
+.sl-markdown-content pre.mermaid[data-processed] {
+	background: var(--sl-color-gray-7) !important;
 	border: 1px solid var(--sl-color-hairline);
-	border-radius: 14px;
+	border-radius: 14px !important;
 	padding: 1.25rem;
-	text-align: center;
 	overflow-x: auto;
+}
+/* Dark mode: same diagram, recoloured from Starlight's dark variables. */
+:root[data-theme='dark'] pre.mermaid svg :is(.node rect, .node polygon, .node circle, .node ellipse, .node path, rect.actor, .actor-man circle, .labelBox) {
+	fill: var(--sl-color-accent-low) !important;
+	stroke: var(--sl-color-accent) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(.cluster rect, rect.note, .note) {
+	fill: var(--sl-color-gray-6) !important;
+	stroke: var(--sl-color-gray-5) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(.flowchart-link, .transition, .messageLine0, .messageLine1, line.actor-line, .actor-line, .relation) {
+	stroke: var(--sl-color-gray-4) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(marker path, .arrowheadPath, #arrowhead path, .marker) {
+	fill: var(--sl-color-gray-4) !important;
+	stroke: var(--sl-color-gray-4) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(text, tspan, .messageText, .noteText, .labelText, .loopText) {
+	fill: var(--sl-color-white) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(.nodeLabel, .edgeLabel, .label, .cluster-label, span, p) {
+	color: var(--sl-color-white) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(.edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg) {
+	background-color: var(--sl-color-gray-7) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg .edgeLabel rect {
+	fill: var(--sl-color-gray-7) !important;
+}
+:root[data-theme='dark'] pre.mermaid svg :is(.state-start, circle.state-start, .start-state) {
+	fill: var(--sl-color-white) !important;
 }
