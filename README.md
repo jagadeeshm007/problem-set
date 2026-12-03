@@ -5,7 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **90+ free, test-driven problems** in Go, DevOps/SRE, GenAI, React, system design, code review and AI-assisted coding.
+> **A free engineering handbook + 90+ test-driven problems**: modern SDLC (with AI), architecture, distributed systems,
+> scale, reliability and on-call, security, 34 innovation stories, and hands-on problems in Go, DevOps/SRE, GenAI, React,
+> system design, code review and AI-assisted coding.
 > Fork it, run `make test`, level up. Read the **[handbook and all problems online](https://jagadeeshm007.github.io/problem-set/)**: SDLC, architecture,
 > distributed systems, on-call, AI-assisted development, and innovation stories.
 >
@@ -18,6 +20,18 @@ history, so you can see how I actually learn, mistakes included.
 
 **Why in public?** Writing for an audience makes me explain things properly. It also leaves a record I can point to:
 the history shows the work, not just the claim.
+
+## Read it online
+
+**[jagadeeshm007.github.io/problem-set](https://jagadeeshm007.github.io/problem-set/)** has a searchable site with three parts:
+- **[Engineering handbook](https://jagadeeshm007.github.io/problem-set/handbook/)**: 11 sections and about 70 pages. Each covers
+  concepts, trade-offs, case studies, interview questions and sources: the profession and levels, modern SDLC (incl. AI),
+  a project from PRD to production, design docs, architecture, practices (DDD, TDD, testing, review), distributed systems,
+  scale, reliability and on-call (with public incident case studies), security and references.
+- **[Innovation stories](https://jagadeeshm007.github.io/problem-set/stories/)**: 34 stories of how MapReduce, Dynamo, Kafka,
+  Spanner, Raft, Kubernetes, the Transformer, FlashAttention, MCP, Git, React and others were invented. Each one is linked to a
+  problem where you build a toy version.
+- **Problems**: every spec in this repo, browsable and searchable.
 
 ## What's in here
 

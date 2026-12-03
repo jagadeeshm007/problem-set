@@ -10,6 +10,13 @@ contributions improve the *problems*, not the solutions.
 - **Add a review/debug drill** to `judgment/` or a design prompt to `system-design/`.
 - **Share how you used it.** Discussions are open for study groups, progress posts and questions.
 
+## Writing or improving handbook pages and stories
+Pages live in `website/src/content/docs/handbook/<section>/` and `website/src/content/docs/stories/<category>/`.
+Keep the page template (TL;DR → concepts → trade-offs → when to use → case study → interview questions → practice in
+this repo → sources) and set `lastReviewed` in the frontmatter when you check facts. **Cite primary sources** (papers,
+official docs, company postmortems), and leave out anything you can't verify. Preview with `make docs-dev`; `make docs`
+must pass the link checker.
+
 ## Rules for new or changed problems
 1. Keep the layout: `problem_N/question.md` (Why it matters · What you implement · Concepts · Hints in `<details>` ·
    Interview drill · Stretch), `problem_N/README.md`, `problem_N/src/` (starter code), tests in `src/*_test.go` (Go) or

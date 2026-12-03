@@ -1,0 +1,26 @@
+---
+title: "The engineering handbook"
+description: "A free, practical handbook on how software is built today: careers and levels, modern SDLC and AI-assisted development, projects from PRD to production, architecture, distributed systems, scale, reliability, security and references."
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Concepts, trade-offs and real case studies, written to be read in order or dipped into. Every page ends with
+interview questions, problems in this repo to practise on, and the sources it's based on, with a date showing when
+its facts were last checked.
+
+<CardGrid>
+	<LinkCard title="1. The profession" href="/problem-set/handbook/profession/" description="What software engineers, SDEs, SREs, platform and AI engineers actually do, how levels work, and what different kinds of companies expect. (5 pages)" />
+	<LinkCard title="2. Modern SDLC" href="/problem-set/handbook/sdlc/" description="The software development life cycle as practised today: delivery models and when each fits, DORA metrics, platform engineering, and how AI changes the cycle. (6 pages)" />
+	<LinkCard title="3. A project, end to end" href="/problem-set/handbook/project/" description="How a real project goes from an idea to production: problem statement, PRD, design doc, ADRs, milestones, walking skeleton, testing, release and operation. (5 pages)" />
+	<LinkCard title="4. Requirements & design docs" href="/problem-set/handbook/docs/" description="PRDs, design docs, RFCs and ADRs: what each is for, what good ones contain, non-functional requirements, acceptance criteria and C4 diagrams, with templates. (5 pages)" />
+	<LinkCard title="5. Architecture" href="/problem-set/handbook/architecture/" description="Monolith, modular monolith, microservices, event-driven, serverless, CQRS, hexagonal and cell-based architectures: trade-offs, when to use each, and migrations. (6 pages)" />
+	<LinkCard title="6. Engineering practices" href="/problem-set/handbook/practices/" description="DDD, TDD, BDD, contract testing, test strategy, code review, refactoring, feature flags and API design: how, why, when and when not. (6 pages)" />
+	<LinkCard title="7. Distributed systems" href="/problem-set/handbook/distributed/" description="Core distributed-systems concepts: latency, CAP and PACELC, consistency models, replication, partitioning, consensus, time, idempotency, delivery semantics and resilience patterns. (7 pages)" />
+	<LinkCard title="8. Scale" href="/problem-set/handbook/scale/" description="Capacity estimation, load balancing, caching, sharding and hot keys, queues and logs, CDNs, multi-region design and cost, with public examples from large companies. (5 pages)" />
+	<LinkCard title="9. Reliability & on-call" href="/problem-set/handbook/reliability/" description="SRE fundamentals, SLOs and error budgets, observability, on-call practice, incident management, blameless postmortems, failure playbooks and public incident case studies. (7 pages)" />
+	<LinkCard title="10. Security & data" href="/problem-set/handbook/security/" description="Threat modelling, authentication and authorization, secrets, software supply chain, privacy and PII (including India's DPDP Act), and security for LLM applications. (6 pages)" />
+	<LinkCard title="11. References" href="/problem-set/handbook/references/" description="Curated books, papers, engineering blogs, courses and newsletters for software engineers, each with what to read it for. (4 pages)" />
+</CardGrid>
+
+New here? Start with [how to use this site](/problem-set/start-here/) or pick a [learning path](/problem-set/start-here/learning-paths/).
